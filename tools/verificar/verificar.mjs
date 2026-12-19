@@ -1,4 +1,4 @@
-// Verifica las páginas de ejemplos/ en Chrome: axe (WCAG 2.1 A/AA),
+// Verifica index.html, componentes.html y las páginas de ejemplos/ en Chrome: axe (WCAG 2.1 A/AA),
 // desbordamiento en móvil, alto de la franja y aviso de cookies.
 // Guarda capturas en tools/verificar/out/. Sale con 1 si algo falla.
 import { createServer } from "node:http";
@@ -11,7 +11,11 @@ const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
 const SALIDA = join(RAIZ, "tools/verificar/out");
 const PAGINAS = process.argv.slice(2).length
   ? process.argv.slice(2)
-  : (await readdir(join(RAIZ, "ejemplos"))).filter((f) => f.endsWith(".html")).map((f) => `ejemplos/${f}`);
+  : [
+      "index.html",
+      "componentes.html",
+      ...(await readdir(join(RAIZ, "ejemplos"))).filter((f) => f.endsWith(".html")).map((f) => `ejemplos/${f}`),
+    ];
 const LIMITE_MS = 120_000;
 const TIPOS = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
 
@@ -104,7 +108,11 @@ try {
       }
 
       const problemas = [];
-      if (datos.anchoDocumento > datos.anchoVentana) problemas.push(`desborda: ${datos.anchoDocumento} > ${datos.anchoVentana}`);
+      // En móvil el navegador ensancha la ventana de diseño si algo desborda,
+      // así que se compara con el ancho configurado, no con innerWidth.
+      const anchoEsperado = opciones.viewport.width;
+      if (datos.anchoDocumento > anchoEsperado || datos.anchoVentana > anchoEsperado)
+        problemas.push(`desborda: ${Math.max(datos.anchoDocumento, datos.anchoVentana)} > ${anchoEsperado}`);
       if (datos.franja !== null && datos.franja > 64 && modo === "escritorio") problemas.push(`franja ${datos.franja} px > 64`);
       if (datos.cookiesVisible) {
         const [aceptar, rechazar] = datos.cookiesBotones;
@@ -120,7 +128,7 @@ try {
         if (formulario.enlaces !== formulario.mensajes) problemas.push(`resumen ${formulario.enlaces} enlaces, campos ${formulario.mensajes} mensajes`);
         if (!formulario.titulo) problemas.push('el título no empieza por "Error:"');
         if (!formulario.descritos) problemas.push("hay campos inválidos sin aria-describedby al error");
-        if (formulario.anchoDocumento > datos.anchoVentana) problemas.push("con errores, la página se ensancha");
+        if (formulario.anchoDocumento > opciones.viewport.width) problemas.push("con errores, la página se ensancha");
         for (const v of formulario.axe) problemas.push(`axe con errores ${v.id} (${v.impact}): ${v.nodes.length} nodo(s)`);
       }
       fallos += problemas.length;

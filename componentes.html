@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes · Compulsa</title>
+  <meta name="description" content="Catálogo de componentes de Compulsa: cada uno con ejemplo, código y cuándo usarlo.">
+  <link rel="stylesheet" href="src/compulsa.css">
+  <style>
+    .doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cp-espacio-7); padding-block: var(--cp-espacio-6) var(--cp-espacio-8); }
+    @media (min-width: 64em) { .doc { grid-template-columns: 14rem minmax(0, 1fr); } }
+    .doc__indice { font-size: var(--cp-texto-s); }
+    @media (min-width: 64em) { .doc__indice { position: sticky; top: var(--cp-espacio-4); align-self: start; max-height: calc(100vh - 2rem); overflow-y: auto; } }
+    .doc__indice ul { display: grid; gap: var(--cp-espacio-1); margin: 0; padding: 0; list-style: none; }
+    .doc__indice a { display: inline-block; padding-block: var(--cp-espacio-1); }
+    .componente { padding-top: var(--cp-espacio-6); border-top: var(--cp-borde-fino) solid var(--cp-divisor); scroll-margin-top: var(--cp-espacio-4); }
+    .componente h2 { margin-bottom: var(--cp-espacio-2); }
+    .componente__uso { display: grid; gap: var(--cp-espacio-4); margin-bottom: var(--cp-espacio-5); }
+    @media (min-width: 48em) { .componente__uso { grid-template-columns: 1fr 1fr; } }
+    .componente__uso h3 { font-size: var(--cp-texto-m); margin-bottom: var(--cp-espacio-1); }
+    .componente__uso ul { margin: 0; padding-left: 1.25rem; }
+    .doc-ejemplo { padding: var(--cp-espacio-5); border: var(--cp-borde-fino) solid var(--cp-divisor); border-radius: var(--cp-radio-m) var(--cp-radio-m) 0 0; }
+    .doc-ejemplo + details { margin-bottom: var(--cp-espacio-4); border: var(--cp-borde-fino) solid var(--cp-divisor); border-top: 0; border-radius: 0 0 var(--cp-radio-m) var(--cp-radio-m); }
+    .doc-ejemplo + details summary { padding: var(--cp-espacio-2) var(--cp-espacio-4); cursor: pointer; font-weight: 700; color: var(--cp-enlace); }
+    .doc-ejemplo + details pre { margin: 0; border: 0; border-top: var(--cp-borde-fino) solid var(--cp-divisor); border-radius: 0; max-height: 28rem; }
+    .doc-ejemplo .cp-campo:last-child, .doc-ejemplo .cp-aviso:last-child, .doc-ejemplo .cp-tabla-contenedor:last-child, .doc-ejemplo .cp-respuestas:last-child, .doc-ejemplo .cp-confirmacion:last-child, .doc-ejemplo .cp-pasos:last-child, .doc-ejemplo .cp-resumen-errores:last-child { margin-bottom: 0; }
+    .doc-ejemplo .cp-migas { margin: 0; }
+    .doc-ejemplo--franja { padding: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Compulsa no pertenece a ningún organismo público.</p>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor">
+    <nav class="cp-migas" aria-label="Migas de pan">
+      <ol class="cp-migas__lista">
+        <li class="cp-migas__elemento"><a href="index.html">Compulsa</a></li>
+        <li class="cp-migas__elemento"><span aria-current="page">Componentes</span></li>
+      </ol>
+    </nav>
+
+    <div class="doc">
+      <nav class="doc__indice" aria-label="Componentes">
+        <ul>
+          <li><a href="#boton">Botón</a></li>
+          <li><a href="#cabecera">Cabecera</a></li>
+          <li><a href="#cookies">Aviso de cookies</a></li>
+          <li><a href="#pie">Pie</a></li>
+          <li><a href="#campo">Campo de texto</a></li>
+          <li><a href="#opciones">Opciones</a></li>
+          <li><a href="#fecha">Fecha</a></li>
+          <li><a href="#subida">Subida de documentos</a></li>
+          <li><a href="#resumen-errores">Resumen de errores</a></li>
+          <li><a href="#aviso">Aviso</a></li>
+          <li><a href="#pasos">Pasos</a></li>
+          <li><a href="#respuestas">Resumen de respuestas</a></li>
+          <li><a href="#confirmacion">Confirmación</a></li>
+          <li><a href="#tabla">Tabla</a></li>
+          <li><a href="#estado">Estado</a></li>
+          <li><a href="#tarjeta">Tarjeta</a></li>
+          <li><a href="#accesos">Accesos directos</a></li>
+          <li><a href="#migas">Migas de pan</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h1>Componentes</h1>
+        <p class="cp-entradilla">Cada componente con un ejemplo que funciona, su código y cuándo usarlo. El código se genera a partir del propio ejemplo.</p>
+        <p>Para usarlos, enlaza <code>src/compulsa.css</code>. Los tokens están en <code>src/tokens.css</code> y el contraste de cada pareja de colores en <a href="https://github.com/educlopez/compulsa/blob/main/docs/contraste.md">docs/contraste.md</a>.</p>
+
+        <section class="componente" id="boton" aria-labelledby="h-boton">
+          <h2 id="h-boton">Botón</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Primario para la acción principal; uno por pantalla.</li><li>Secundario para acciones de igual o menor peso.</li><li>Terciario para salir o cancelar.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li><code>&lt;button&gt;</code> para acciones, <code>&lt;a&gt;</code> para navegar.</li><li>Texto con verbo: "Continuar", "Pedir cita".</li><li>Evita desactivarlo; explica qué falta.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-botones">
+              <button class="cp-boton" type="button">Continuar</button>
+              <button class="cp-boton cp-boton--secundario" type="button">Guardar borrador</button>
+              <button class="cp-boton cp-boton--terciario" type="button">Cancelar</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="cabecera" aria-labelledby="h-cabecera">
+          <h2 id="h-cabecera">Cabecera</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>En todas las páginas, igual en todos los organismos.</li><li>En un trámite, sin buscador ni navegación, para no distraer.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>La franja no pasa de 64 px en escritorio.</li><li>El logo va en el hueco, con 40 px de alto.</li><li>La página actual lleva <code>aria-current="page"</code>.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo doc-ejemplo--franja" data-codigo>
+            <header class="cp-cabecera">
+              <div class="cp-cabecera__franja">
+                <div class="cp-contenedor cp-cabecera__franja-interior">
+                  <a class="cp-cabecera__marca" href="#cabecera">
+                    <span class="cp-cabecera__logo"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg></span>
+                    <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+                  </a>
+                  <form class="cp-buscador" role="search" action="#" onsubmit="return false">
+                    <label class="cp-oculto" for="doc-buscar">Buscar en el sitio</label>
+                    <input class="cp-buscador__campo" id="doc-buscar" type="search" placeholder="Buscar trámites, ayudas…">
+                    <button class="cp-boton cp-buscador__boton" type="submit">Buscar</button>
+                  </form>
+                </div>
+              </div>
+              <nav class="cp-navegacion" aria-label="Principal (ejemplo)">
+                <div class="cp-contenedor">
+                  <ul class="cp-navegacion__lista">
+                    <li><a class="cp-navegacion__enlace" href="#cabecera" aria-current="page">Inicio</a></li>
+                    <li><a class="cp-navegacion__enlace" href="#cabecera">Trámites</a></li>
+                    <li><a class="cp-navegacion__enlace" href="#cabecera">Noticias</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </header>
+          </div>
+        </section>
+
+        <section class="componente" id="cookies" aria-labelledby="h-cookies">
+          <h2 id="h-cookies">Aviso de cookies</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Solo si el sitio usa cookies que no son necesarias. Sin ellas, no hace falta aviso.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>"Aceptar" y "Rechazar" con la misma variante y en la primera capa.</li><li>No bloquea ni oscurece la página.</li><li>Script: <code>src/cookies.js</code>.</li></ul></div>
+          </div>
+          <p>Se ve en la <a href="ejemplos/portada.html">portada de ejemplo</a>. Marcado:</p>
+          <pre tabindex="0"><code>&lt;section class="cp-cookies" data-cp-cookies aria-labelledby="cookies-titulo" hidden&gt;
+  &lt;div class="cp-contenedor cp-cookies__interior"&gt;
+    &lt;div&gt;
+      &lt;h2 class="cp-cookies__titulo" id="cookies-titulo"&gt;Cookies en este sitio&lt;/h2&gt;
+      &lt;p class="cp-cookies__texto"&gt;…&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class="cp-botones"&gt;
+      &lt;button class="cp-boton" type="button" data-cp-cookies-eleccion="aceptar"&gt;Aceptar cookies de análisis&lt;/button&gt;
+      &lt;button class="cp-boton" type="button" data-cp-cookies-eleccion="rechazar"&gt;Rechazar cookies de análisis&lt;/button&gt;
+      &lt;a class="cp-boton cp-boton--terciario" href="…" data-cp-cookies-eleccion="configurar"&gt;Configurar&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </section>
+
+        <section class="componente" id="pie" aria-labelledby="h-pie">
+          <h2 id="h-pie">Pie</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>En todas las páginas.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Primero la atención a la ciudadanía.</li><li>Después accesibilidad, aviso legal, protección de datos y cookies.</li></ul></div>
+          </div>
+          <p>Se ve en la <a href="ejemplos/portada.html">portada de ejemplo</a>.</p>
+        </section>
+
+        <section class="componente" id="campo" aria-labelledby="h-campo">
+          <h2 id="h-campo">Campo de texto</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Para datos cortos: nombre, DNI, correo, teléfono.</li><li><code>.cp-area</code> para textos largos y <code>.cp-selector</code> para listas largas.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Etiqueta siempre visible, nunca solo el texto de ejemplo.</li><li>Ancho según el dato: <code>--ancho-dni</code>, <code>--ancho-cp</code>, <code>--ancho-telefono</code>.</li><li>Pon <code>autocomplete</code>.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-campo">
+              <label class="cp-etiqueta" for="doc-dni">DNI o NIE</label>
+              <span class="cp-ayuda" id="doc-dni-ayuda">Por ejemplo, 12345678Z</span>
+              <input class="cp-entrada cp-entrada--ancho-dni" id="doc-dni" type="text" aria-describedby="doc-dni-ayuda" spellcheck="false">
+            </div>
+            <div class="cp-campo cp-campo--error">
+              <label class="cp-etiqueta" for="doc-correo">Correo electrónico</label>
+              <p class="cp-mensaje-error" id="doc-correo-error"><span class="cp-oculto">Error:</span> Escribe el correo con el formato nombre@ejemplo.es</p>
+              <input class="cp-entrada cp-entrada--ancho-medio" id="doc-correo" type="email" value="ana@" aria-invalid="true" aria-describedby="doc-correo-error">
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="opciones" aria-labelledby="h-opciones">
+          <h2 id="h-opciones">Opciones</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Radios para elegir una opción de pocas.</li><li>Casillas para elegir varias, o para un sí o no.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Dentro de <code>&lt;fieldset&gt;</code> con <code>&lt;legend&gt;</code>.</li><li>La pregunta en la leyenda, no en un párrafo aparte.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <fieldset class="cp-campo">
+              <legend class="cp-leyenda">¿Para qué es la cita?</legend>
+              <div class="cp-opciones">
+                <div class="cp-opcion"><input id="doc-m1" name="doc-motivo" type="radio"><label for="doc-m1">Presentar documentación</label></div>
+                <div class="cp-opcion"><input id="doc-m2" name="doc-motivo" type="radio"><label for="doc-m2">Recoger un documento</label></div>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="componente" id="fecha" aria-labelledby="h-fecha">
+          <h2 id="h-fecha">Fecha</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Fechas conocidas: nacimiento, caducidad, fecha preferida.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Tres campos con <code>inputmode="numeric"</code>.</li><li>Mismo <code>data-cp-grupo</code> en los tres para dar un solo error.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <fieldset class="cp-campo" aria-describedby="doc-fecha-ayuda">
+              <legend class="cp-leyenda">Fecha de nacimiento</legend>
+              <span class="cp-ayuda" id="doc-fecha-ayuda">Por ejemplo, 27 3 1985</span>
+              <div class="cp-fecha">
+                <div class="cp-fecha__parte"><label class="cp-etiqueta" for="doc-dia">Día</label><input class="cp-entrada" id="doc-dia" type="text" inputmode="numeric" maxlength="2" data-cp-grupo="nacimiento"></div>
+                <div class="cp-fecha__parte"><label class="cp-etiqueta" for="doc-mes">Mes</label><input class="cp-entrada" id="doc-mes" type="text" inputmode="numeric" maxlength="2" data-cp-grupo="nacimiento"></div>
+                <div class="cp-fecha__parte cp-fecha__parte--anio"><label class="cp-etiqueta" for="doc-anio">Año</label><input class="cp-entrada" id="doc-anio" type="text" inputmode="numeric" maxlength="4" data-cp-grupo="nacimiento"></div>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="componente" id="subida" aria-labelledby="h-subida">
+          <h2 id="h-subida">Subida de documentos</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Para adjuntar un documento a una solicitud.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Di formatos y tamaño máximo en la ayuda.</li><li>Control nativo: funciona con teclado y arrastrando.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-campo">
+              <label class="cp-etiqueta" for="doc-subida">Documento</label>
+              <span class="cp-ayuda" id="doc-subida-ayuda">PDF, JPG o PNG, de 10 MB como máximo</span>
+              <input class="cp-subida" id="doc-subida" type="file" accept=".pdf,.jpg,.jpeg,.png" aria-describedby="doc-subida-ayuda">
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="resumen-errores" aria-labelledby="h-resumen-errores">
+          <h2 id="h-resumen-errores">Resumen de errores</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Al enviar un formulario con errores, encima del título.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Recibe el foco y enlaza con cada campo.</li><li>El título de la página empieza por "Error:".</li><li>Lo genera <code>src/formulario.js</code>.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-resumen-errores" tabindex="-1" role="alert" aria-labelledby="doc-resumen-titulo">
+              <h2 class="cp-resumen-errores__titulo" id="doc-resumen-titulo">Hay un problema</h2>
+              <ul class="cp-resumen-errores__lista">
+                <li><a href="#doc-correo">Escribe el correo con el formato nombre@ejemplo.es</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="aviso" aria-labelledby="h-aviso">
+          <h2 id="h-aviso">Aviso</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Información que cambia lo que la persona va a hacer.</li><li>Con moderación: si todo es un aviso, nada lo es.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>El tipo se dice en texto con <code>.cp-aviso__tipo</code>.</li><li>Los errores de formulario van en el resumen de errores, no aquí.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-aviso"><p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Importante:</span> el plazo termina el 31 de enero.</p></div>
+            <div class="cp-aviso cp-aviso--exito"><p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Hecho:</span> hemos guardado tu borrador.</p></div>
+            <div class="cp-aviso cp-aviso--atencion"><p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Antes de seguir:</span> ten a mano tu DNI.</p></div>
+            <div class="cp-aviso cp-aviso--error"><p class="cp-aviso__titulo"><span class="cp-aviso__tipo">No disponible:</span> el servicio está en mantenimiento hasta las 14:00.</p></div>
+          </div>
+        </section>
+
+        <section class="componente" id="pasos" aria-labelledby="h-pasos">
+          <h2 id="h-pasos">Pasos</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Trámites de tres o más pasos.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>"Paso 2 de 4" siempre visible; la lista, solo en pantallas anchas.</li><li>Paso actual con <code>aria-current="step"</code>.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <nav class="cp-pasos" aria-label="Progreso del trámite (ejemplo)">
+              <p class="cp-pasos__contador">Paso 2 de 4</p>
+              <ol class="cp-pasos__lista">
+                <li class="cp-pasos__paso cp-pasos__paso--hecho">Oficina<span class="cp-oculto"> (completado)</span></li>
+                <li class="cp-pasos__paso" aria-current="step">Tus datos</li>
+                <li class="cp-pasos__paso">Fecha y hora</li>
+                <li class="cp-pasos__paso">Confirmación</li>
+              </ol>
+            </nav>
+          </div>
+        </section>
+
+        <section class="componente" id="respuestas" aria-labelledby="h-respuestas">
+          <h2 id="h-respuestas">Resumen de respuestas</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Antes de enviar, para revisar todo.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>"Cambiar" lleva al paso de esa pregunta.</li><li>El enlace incluye la pregunta en texto oculto.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <dl class="cp-respuestas">
+              <div class="cp-respuestas__fila">
+                <dt class="cp-respuestas__pregunta">Oficina</dt>
+                <dd class="cp-respuestas__respuesta">Oficina Centro</dd>
+                <dd class="cp-respuestas__accion"><a href="#respuestas">Cambiar<span class="cp-oculto"> la oficina</span></a></dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="componente" id="confirmacion" aria-labelledby="h-confirmacion">
+          <h2 id="h-confirmacion">Confirmación</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Al terminar un trámite.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Di qué se ha hecho y da la referencia.</li><li>Debajo, qué pasa ahora.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-confirmacion">
+              <p class="cp-confirmacion__titulo">Cita confirmada</p>
+              <p class="cp-confirmacion__cuerpo">Tu número de cita es <strong class="cp-confirmacion__referencia">CIT-2026-0000-EJ</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="tabla" aria-labelledby="h-tabla">
+          <h2 id="h-tabla">Tabla</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Datos que se comparan por filas y columnas.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Siempre con <code>&lt;caption&gt;</code>.</li><li>Cifras con <code>.cp-tabla__numero</code>.</li><li>Dentro de <code>.cp-tabla-contenedor</code> para que no ensanche la página.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-tabla-contenedor" role="region" aria-labelledby="doc-tabla-caption" tabindex="0">
+              <table class="cp-tabla">
+                <caption class="cp-tabla__titulo" id="doc-tabla-caption">Citas libres (datos de ejemplo)</caption>
+                <thead><tr><th scope="col">Oficina</th><th scope="col" class="cp-tabla__numero">Citas libres</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Oficina Centro</th><td class="cp-tabla__numero">42</td></tr>
+                  <tr><th scope="row">Oficina Norte</th><td class="cp-tabla__numero">7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="estado" aria-labelledby="h-estado">
+          <h2 id="h-estado">Estado</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Estado de un expediente, solicitud o convocatoria.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>El estado se dice en texto; el color solo acompaña.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <p class="cp-botones">
+              <span class="cp-estado">Borrador</span>
+              <span class="cp-estado cp-estado--en-curso">En trámite</span>
+              <span class="cp-estado cp-estado--pendiente">Falta documentación</span>
+              <span class="cp-estado cp-estado--resuelto">Resuelta</span>
+              <span class="cp-estado cp-estado--rechazado">Denegada</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="componente" id="tarjeta" aria-labelledby="h-tarjeta">
+          <h2 id="h-tarjeta">Tarjeta</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Listados de noticias o publicaciones.</li><li><code>--destacada</code> para la más importante.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>El enlace va en el título y cubre toda la tarjeta.</li><li>Imagen opcional, con ancho y alto.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <ul class="cp-tarjetas">
+              <li class="cp-tarjeta">
+                <h3 class="cp-tarjeta__titulo"><a class="cp-tarjeta__enlace" href="#tarjeta">Nuevo certificado en línea</a></h3>
+                <p class="cp-tarjeta__resumen">Se descarga al momento.</p>
+                <p class="cp-tarjeta__meta"><time datetime="2026-12-15">15 de diciembre de 2026</time></p>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="componente" id="accesos" aria-labelledby="h-accesos">
+          <h2 id="h-accesos">Accesos directos</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Las tareas más buscadas, en la portada.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Verbo y tarea: "Pedir cita", no "Unidad de citas".</li><li><code>--urgente</code> solo para teléfonos de ayuda.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <ul class="cp-accesos">
+              <li><a class="cp-acceso" href="#accesos"><span class="cp-acceso__titulo">Pedir cita en una oficina</span><span class="cp-acceso__detalle">Elige oficina, día y hora</span></a></li>
+              <li><a class="cp-acceso cp-acceso--urgente" href="#accesos"><span class="cp-acceso__titulo">Teléfono de ayuda 24 horas</span><span class="cp-acceso__detalle">Gratuito y confidencial</span></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="componente" id="migas" aria-labelledby="h-migas">
+          <h2 id="h-migas">Migas de pan</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Páginas de contenido con dos o más niveles.</li><li>No en los trámites: ahí van los pasos.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>La página actual no es un enlace.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <nav class="cp-migas" aria-label="Migas de pan (ejemplo)">
+              <ol class="cp-migas__lista">
+                <li class="cp-migas__elemento"><a href="#migas">Inicio</a></li>
+                <li class="cp-migas__elemento"><a href="#migas">Trámites</a></li>
+                <li class="cp-migas__elemento"><span aria-current="page">Pedir cita</span></li>
+              </ol>
+            </nav>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial · <a href="https://github.com/educlopez/compulsa">Código en GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Muestra el marcado de cada ejemplo debajo de él.
+    for (const ejemplo of document.querySelectorAll("[data-codigo]")) {
+      const lineas = ejemplo.innerHTML.replace(/^\n+|\s+$/g, "").split("\n");
+      const sangria = Math.min(...lineas.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+      const codigo = lineas.map((l) => l.slice(sangria)).join("\n");
+      const detalles = document.createElement("details");
+      const resumen = document.createElement("summary");
+      resumen.textContent = "Código";
+      const pre = document.createElement("pre");
+      pre.tabIndex = 0;
+      const code = document.createElement("code");
+      code.textContent = codigo;
+      pre.append(code);
+      detalles.append(resumen, pre);
+      ejemplo.after(detalles);
+    }
+  </script>
+</body>
+</html>

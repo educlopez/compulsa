@@ -18,7 +18,7 @@ Cada decisión responde a un problema medido en las 24 portadas (`docs/medicione
 ## Reglas
 
 - Los componentes solo usan tokens semánticos (`--cp-texto`, `--cp-accion`…), nunca primitivos.
-- Todo color está en OKLCH y dentro de sRGB. `pnpm contraste` comprueba 28 parejas y escribe `docs/contraste.md`.
+- Todo color está en OKLCH y dentro de sRGB. `pnpm contraste` comprueba 33 parejas y escribe `docs/contraste.md`.
 - Un único estilo de foco en todo el sistema: amarillo con borde oscuro.
 - Los enlaces siempre van subrayados.
 - Toda página de ejemplo empieza con el aviso "Concepto no oficial" y usa un hueco de logo, nunca un escudo ni la marca de un organismo real.
@@ -27,5 +27,5 @@ Cada decisión responde a un problema medido en las 24 portadas (`docs/medicione
 
 ```sh
 pnpm contraste   # contraste WCAG de los tokens
-pnpm verificar   # axe WCAG 2.1 A/AA, desbordamiento móvil, franja, cookies y errores de formulario en ejemplos/
+pnpm verificar   # axe WCAG 2.1 A/AA, desbordamiento móvil, franja, cookies y errores de formulario en todas las páginas
 ```

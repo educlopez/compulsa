@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compulsa · Sistema de diseño común para las webs públicas</title>
+  <meta name="description" content="Un sistema de diseño abierto y no oficial para unificar las webs públicas españolas: tokens, componentes y ejemplos, con mediciones propias de 24 portadas.">
+  <link rel="stylesheet" href="src/compulsa.css">
+  <style>
+    .inicio-cabeza { padding-block: var(--cp-espacio-8) var(--cp-espacio-7); background: var(--cp-franja); color: var(--cp-franja-texto); }
+    .inicio-cabeza h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin-bottom: var(--cp-espacio-3); letter-spacing: -0.02em; }
+    .inicio-cabeza p { font-size: var(--cp-texto-l); }
+    .inicio-cabeza .lema { font-style: italic; margin-bottom: var(--cp-espacio-6); }
+    .inicio-bloque { padding-block: var(--cp-espacio-8) 0; }
+    .cifras { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--cp-espacio-5); margin: 0 0 var(--cp-espacio-4); padding: 0; list-style: none; }
+    .cifra { padding-top: var(--cp-espacio-3); border-top: 4px solid var(--cp-institucional); }
+    .cifra__valor { display: block; font-size: var(--cp-texto-2xl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cifra__texto { display: block; margin-top: var(--cp-espacio-1); color: var(--cp-texto-suave); }
+    .principios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--cp-espacio-5) var(--cp-espacio-6); margin: 0; padding: 0; list-style: none; }
+    .principios h3 { font-size: var(--cp-texto-l); margin-bottom: var(--cp-espacio-2); }
+    .principios p { margin: 0; color: var(--cp-texto-suave); }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto abierto, no oficial.</strong> Compulsa no pertenece a ningún organismo público ni habla en su nombre.</p>
+
+  <main id="contenido" tabindex="-1">
+    <section class="inicio-cabeza" aria-labelledby="titulo">
+      <div class="cp-contenedor">
+        <h1 id="titulo">Compulsa</h1>
+        <p><strong>Sistema de diseño común para las webs públicas españolas.</strong> Una pieza revisada una vez y válida en todas las ventanillas, como una copia compulsada.</p>
+        <p class="lema">Para que nadie tenga que volver mañana.</p>
+        <div class="cp-botones">
+          <a class="cp-boton" href="componentes.html">Ver los componentes</a>
+          <a class="cp-boton cp-boton--secundario" href="ejemplos/antes-despues.html">Antes y después</a>
+          <a class="cp-boton cp-boton--terciario" href="https://github.com/educlopez/compulsa">Código en GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cp-contenedor inicio-bloque" aria-labelledby="por-que">
+      <h2 id="por-que">Por qué</h2>
+      <p>Medimos las portadas de 22 webs ministeriales, el portal de Justicia y La Moncloa el 18 de diciembre de 2026. Cada organismo resuelve por separado los mismos problemas.</p>
+      <ul class="cifras">
+        <li class="cifra"><span class="cifra__valor">95–169 px</span><span class="cifra__texto">de alto mide la franja amarilla "común", según el ministerio</span></li>
+        <li class="cifra"><span class="cifra__valor">28</span><span class="cifra__texto">nombres distintos para la misma fuente, Open Sans</span></li>
+        <li class="cifra"><span class="cifra__valor">21</span><span class="cifra__texto">estilos de botón en una sola portada</span></li>
+        <li class="cifra"><span class="cifra__valor">9 de 21</span><span class="cifra__texto">avisos de cookies sin "Rechazar" en la primera capa</span></li>
+        <li class="cifra"><span class="cifra__valor">15,3 MB</span><span class="cifra__texto">descarga la portada más pesada</span></li>
+        <li class="cifra"><span class="cifra__valor">4 de 398</span><span class="cifra__texto">webs de la Administración General del Estado son plenamente conformes en accesibilidad (Observatorio de Accesibilidad Web, junio de 2025)</span></li>
+      </ul>
+      <p><a href="https://github.com/educlopez/compulsa/blob/main/docs/mediciones.md">Mediciones completas</a> · <a href="https://github.com/educlopez/compulsa/blob/main/docs/fuentes.md">Fuentes comprobadas</a></p>
+    </section>
+
+    <section class="cp-contenedor inicio-bloque" aria-labelledby="que-hay">
+      <h2 id="que-hay">Qué hay</h2>
+      <ul class="cp-accesos">
+        <li><a class="cp-acceso" href="componentes.html"><span class="cp-acceso__titulo">Componentes</span><span class="cp-acceso__detalle">18 piezas con ejemplo, código y reglas de uso</span></a></li>
+        <li><a class="cp-acceso" href="ejemplos/portada.html"><span class="cp-acceso__titulo">Portada de un ministerio</span><span class="cp-acceso__detalle">Primero lo que la gente viene a hacer</span></a></li>
+        <li><a class="cp-acceso" href="ejemplos/pedir-cita.html"><span class="cp-acceso__titulo">Trámite completo: pedir cita</span><span class="cp-acceso__detalle">Cuatro pasos, con validación y errores accesibles</span></a></li>
+        <li><a class="cp-acceso" href="ejemplos/antes-despues.html"><span class="cp-acceso__titulo">Antes y después</span><span class="cp-acceso__detalle">Cuatro portadas reales frente a la de Compulsa, misma medición</span></a></li>
+        <li><a class="cp-acceso" href="ejemplos/index.html"><span class="cp-acceso__titulo">Fundamentos</span><span class="cp-acceso__detalle">Color, tipografía y botones</span></a></li>
+        <li><a class="cp-acceso" href="https://github.com/educlopez/compulsa/blob/main/docs/fundamentos.md"><span class="cp-acceso__titulo">Decisiones</span><span class="cp-acceso__detalle">De cada problema medido a cada decisión</span></a></li>
+      </ul>
+    </section>
+
+    <section class="cp-contenedor inicio-bloque" aria-labelledby="principios">
+      <h2 id="principios">Principios</h2>
+      <ul class="principios">
+        <li><h3>Medido, no opinado</h3><p>Cada decisión responde a un problema medido o a una fuente primaria. Las cifras se pueden repetir con <code>pnpm medir</code>.</p></li>
+        <li><h3>Accesible por defecto</h3><p>Contraste WCAG 2.1 AA comprobado en cada pareja de colores y axe sin errores en todos los ejemplos, en escritorio y en móvil.</p></li>
+        <li><h3>Sin dependencias</h3><p>HTML y CSS. Sin framework, sin compilación y sin fuentes descargadas: la portada de ejemplo pesa 45 KB.</p></li>
+        <li><h3>Una sola forma de hacer cada cosa</h3><p>Tres variantes de botón, seis tamaños de texto y un único estilo de foco para todos los organismos.</p></li>
+      </ul>
+    </section>
+
+    <section class="cp-contenedor inicio-bloque" aria-labelledby="uso">
+      <h2 id="uso">Úsalo</h2>
+      <p>Copia <code>src/</code> en tu proyecto y enlaza la hoja única. Licencia MIT.</p>
+      <pre tabindex="0"><code>&lt;link rel="stylesheet" href="src/compulsa.css"&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial · Licencia MIT · <a href="https://github.com/educlopez/compulsa">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
