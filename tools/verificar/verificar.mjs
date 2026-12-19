@@ -129,7 +129,7 @@ try {
       console.log(`  franja ${datos.franja} px · ancho ${datos.anchoDocumento}/${datos.anchoVentana} · actual "${datos.paginaActual}"`);
       console.log(`  cookies ${datos.cookiesVisible ? datos.cookiesBotones.map((b) => `${b.texto} ${b.ancho}x${b.alto}`).join(" | ") : "ocultas"}`);
       if (formulario) console.log(`  formulario vacío: ${formulario.enlaces} errores en el resumen, foco ${formulario.foco ? "sí" : "no"}, título ${formulario.titulo ? "sí" : "no"}`);
-      console.log(`  axe: ${axeRes.violations.length} violaciones, ${axeRes.passes.length} reglas superadas, ${axeRes.incomplete.length} a revisar a mano`);
+      console.log(`  axe: ${axeRes.violations.length} violaciones, ${axeRes.passes.length} reglas superadas, ${axeRes.incomplete.length} a revisar a mano${axeRes.incomplete.length ? ` (${axeRes.incomplete.map((r) => r.id).join(", ")})` : ""}`);
       console.log(problemas.length ? problemas.map((x) => `  FALLO ${x}`).join("\n") : "  OK");
       await contexto.close();
     }

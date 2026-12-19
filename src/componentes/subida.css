@@ -1,0 +1,41 @@
+/*
+ * Subida de documentos.
+ *   Control nativo <input type="file"> con estilo: funciona con teclado,
+ *   lector de pantalla y arrastrar y soltar sin JavaScript.
+ *   Decir siempre formatos y tamaño máximo en la ayuda.
+ */
+
+.cp-subida {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--cp-espacio-4);
+  border: var(--cp-borde-grueso) dashed var(--cp-borde-control);
+  border-radius: var(--cp-radio-m);
+  background: var(--cp-fondo-suave);
+  color: var(--cp-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cp-subida:hover {
+  border-color: var(--cp-accion);
+  background: var(--cp-accion-fondo);
+}
+
+.cp-subida::file-selector-button {
+  min-height: var(--cp-objetivo-tactil);
+  margin-right: var(--cp-espacio-4);
+  padding: var(--cp-espacio-2) var(--cp-espacio-5);
+  border: var(--cp-borde-grueso) solid var(--cp-accion);
+  border-radius: var(--cp-radio-m);
+  background: var(--cp-fondo);
+  color: var(--cp-accion);
+  font: inherit;
+  font-weight: var(--cp-peso-fuerte);
+  cursor: pointer;
+}
+
+.cp-subida[aria-invalid="true"] {
+  border-color: var(--cp-error);
+}

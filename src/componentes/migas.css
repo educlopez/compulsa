@@ -1,0 +1,43 @@
+/*
+ * Migas de pan.
+ *   <nav aria-label="Migas de pan"> con una lista ordenada. La página
+ *   actual no es un enlace y lleva aria-current="page".
+ */
+
+.cp-migas {
+  margin-block: var(--cp-espacio-4);
+  font-size: var(--cp-texto-s);
+}
+
+.cp-migas__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-espacio-1) 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-migas__elemento {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cp-migas__elemento + .cp-migas__elemento::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline: var(--cp-espacio-3);
+  border-top: 1.5px solid var(--cp-texto-suave);
+  border-right: 1.5px solid var(--cp-texto-suave);
+  transform: rotate(45deg);
+}
+
+.cp-migas__elemento a {
+  padding-block: var(--cp-espacio-1);
+}
+
+.cp-migas__elemento [aria-current="page"] {
+  color: var(--cp-texto-suave);
+}

@@ -6,7 +6,9 @@
 //   - resumen de errores arriba, que recibe el foco
 //   - "Error: " delante del título de la página
 // Cada campo puede dar su propio texto con data-cp-error-vacio y
-// data-cp-error-formato.
+// data-cp-error-formato. Los campos con el mismo data-cp-grupo (por
+// ejemplo, día, mes y año) dan un solo error. En los ejemplos, un
+// formulario con data-cp-siguiente navega a esa página sin enviar nada.
 
 export function iniciarFormulario(formulario) {
   const resumen = document.querySelector(formulario.dataset.cpResumen ?? "[data-cp-resumen-errores]");
@@ -20,7 +22,14 @@ export function iniciarFormulario(formulario) {
       .filter(primeroDeCadaGrupo())
       .map((control) => ({ control, mensaje: mensajePara(control) }));
 
-    if (!errores.length) return;
+    if (!errores.length) {
+      // Ejemplos estáticos: ir al siguiente paso sin enviar datos
+      if (formulario.dataset.cpSiguiente) {
+        evento.preventDefault();
+        window.location.href = formulario.dataset.cpSiguiente;
+      }
+      return;
+    }
     evento.preventDefault();
     errores.forEach(marcar);
     if (resumen) mostrarResumen(resumen, errores);
@@ -31,9 +40,11 @@ export function iniciarFormulario(formulario) {
 function primeroDeCadaGrupo() {
   const vistos = new Set();
   return (control) => {
-    if (!control.name || control.type !== "radio" && control.type !== "checkbox") return true;
-    if (vistos.has(control.name)) return false;
-    vistos.add(control.name);
+    const grupo = control.dataset.cpGrupo
+      ?? (control.type === "radio" || control.type === "checkbox" ? control.name : null);
+    if (!grupo) return true;
+    if (vistos.has(grupo)) return false;
+    vistos.add(grupo);
     return true;
   };
 }
@@ -59,11 +70,13 @@ function marcar({ control, mensaje }) {
   aviso.dataset.cpGenerado = "";
   aviso.innerHTML = `<span class="cp-oculto">Error:</span> `;
   aviso.append(mensaje);
-  const ancla = grupo.querySelector(".cp-opciones, .cp-entrada, .cp-selector, .cp-area");
+  const ancla = grupo.querySelector(".cp-opciones, .cp-fecha, .cp-entrada, .cp-selector, .cp-area, .cp-subida");
   ancla?.before(aviso);
-  const controles = control.type === "radio" || control.type === "checkbox"
-    ? grupo.querySelectorAll(`[name="${CSS.escape(control.name)}"]`)
-    : [control];
+  const controles = control.dataset.cpGrupo
+    ? grupo.querySelectorAll(`[data-cp-grupo="${CSS.escape(control.dataset.cpGrupo)}"]`)
+    : control.type === "radio" || control.type === "checkbox"
+      ? grupo.querySelectorAll(`[name="${CSS.escape(control.name)}"]`)
+      : [control];
   for (const c of controles) {
     c.setAttribute("aria-invalid", "true");
     c.setAttribute("aria-describedby", [c.getAttribute("aria-describedby"), id].filter(Boolean).join(" "));

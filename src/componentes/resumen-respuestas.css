@@ -1,0 +1,36 @@
+/*
+ * Resumen de respuestas: revisar antes de enviar.
+ *   <dl> con una fila por pregunta y un enlace "Cambiar" que vuelve al
+ *   paso correspondiente. El enlace incluye la pregunta en texto oculto.
+ */
+
+.cp-respuestas {
+  margin: 0 0 var(--cp-espacio-7);
+}
+
+.cp-respuestas__fila {
+  display: grid;
+  gap: var(--cp-espacio-1) var(--cp-espacio-5);
+  padding-block: var(--cp-espacio-3);
+  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
+}
+
+@media (min-width: 40em) {
+  .cp-respuestas__fila {
+    grid-template-columns: 14rem 1fr auto;
+    align-items: baseline;
+  }
+}
+
+.cp-respuestas__pregunta {
+  font-weight: var(--cp-peso-fuerte);
+}
+
+.cp-respuestas__respuesta {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cp-respuestas__accion {
+  margin: 0;
+}

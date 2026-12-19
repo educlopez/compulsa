@@ -1,0 +1,36 @@
+/*
+ * Etiqueta de estado (expediente, solicitud, convocatoria).
+ *   Texto en mayúscula inicial, nunca solo un color. Cinco estados.
+ */
+
+.cp-estado {
+  display: inline-block;
+  padding: 0.125rem var(--cp-espacio-2);
+  border-radius: var(--cp-radio-s);
+  background: var(--cp-fondo-realce);
+  color: var(--cp-texto);
+  font-size: var(--cp-texto-s);
+  font-weight: var(--cp-peso-fuerte);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.cp-estado--en-curso {
+  background: var(--cp-accion-fondo);
+  color: var(--cp-accion);
+}
+
+.cp-estado--resuelto {
+  background: var(--cp-exito-fondo);
+  color: var(--cp-exito);
+}
+
+.cp-estado--pendiente {
+  background: var(--cp-aviso-fondo);
+  color: var(--cp-aviso);
+}
+
+.cp-estado--rechazado {
+  background: var(--cp-error-fondo);
+  color: var(--cp-error);
+}

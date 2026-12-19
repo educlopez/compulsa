@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fecha y hora · Pedir cita · Ministerio de Ejemplo</title>
+  <meta name="description" content="Ejemplo de trámite con Compulsa: paso 3 de 4 de una solicitud de cita. Concepto no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .tramite { padding-block: var(--cp-espacio-6) var(--cp-espacio-7); }
+    .tramite__columna { max-width: 40rem; }
+    .volver { display: inline-block; margin-bottom: var(--cp-espacio-5); }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público y no envía datos a ningún sitio.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="index.html">
+          <span class="cp-cabecera__logo">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor tramite">
+    <a class="volver" href="pedir-cita.html">Volver</a>
+
+    <div class="tramite__columna">
+      <nav class="cp-pasos" aria-label="Progreso del trámite">
+        <p class="cp-pasos__contador">Paso 3 de 4</p>
+        <ol class="cp-pasos__lista">
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Oficina<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Tus datos<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso" aria-current="step">Fecha y hora</li>
+          <li class="cp-pasos__paso">Confirmación</li>
+        </ol>
+      </nav>
+
+      <div class="cp-resumen-errores" data-cp-resumen-errores tabindex="-1" role="alert" aria-labelledby="resumen-titulo" hidden>
+        <h2 class="cp-resumen-errores__titulo" id="resumen-titulo">Hay un problema</h2>
+        <ul class="cp-resumen-errores__lista"></ul>
+      </div>
+
+      <h1>Fecha y hora</h1>
+
+      <form action="#" method="post" data-cp-formulario data-cp-siguiente="pedir-cita-revisar.html">
+        <fieldset class="cp-campo" aria-describedby="fecha-ayuda">
+          <legend class="cp-leyenda">¿Qué día prefieres?</legend>
+          <span class="cp-ayuda" id="fecha-ayuda">Por ejemplo, 23 12 2026. Si ese día no hay hueco, te ofreceremos el más cercano.</span>
+          <div class="cp-fecha">
+            <div class="cp-fecha__parte">
+              <label class="cp-etiqueta" for="fecha-dia">Día</label>
+              <input class="cp-entrada" id="fecha-dia" name="dia" type="text" inputmode="numeric" maxlength="2"
+                pattern="0?[1-9]|[12][0-9]|3[01]" required data-cp-grupo="fecha"
+                data-cp-error-vacio="Escribe el día, el mes y el año que prefieres"
+                data-cp-error-formato="Escribe una fecha real, por ejemplo 23 12 2026">
+            </div>
+            <div class="cp-fecha__parte">
+              <label class="cp-etiqueta" for="fecha-mes">Mes</label>
+              <input class="cp-entrada" id="fecha-mes" name="mes" type="text" inputmode="numeric" maxlength="2"
+                pattern="0?[1-9]|1[0-2]" required data-cp-grupo="fecha">
+            </div>
+            <div class="cp-fecha__parte cp-fecha__parte--anio">
+              <label class="cp-etiqueta" for="fecha-anio">Año</label>
+              <input class="cp-entrada" id="fecha-anio" name="anio" type="text" inputmode="numeric" maxlength="4"
+                pattern="20[2-9][0-9]" required data-cp-grupo="fecha">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="cp-campo">
+          <legend class="cp-leyenda">¿A qué hora?</legend>
+          <div class="cp-opciones cp-opciones--en-linea">
+            <div class="cp-opcion">
+              <input id="hora-1" name="hora" type="radio" value="manana" required
+                data-cp-error-vacio="Elige mañana o tarde">
+              <label for="hora-1">Mañana (9:00 a 14:00)</label>
+            </div>
+            <div class="cp-opcion">
+              <input id="hora-2" name="hora" type="radio" value="tarde">
+              <label for="hora-2">Tarde (16:00 a 18:00)</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="documento-adjunto">Documento que vas a presentar <span class="cp-ayuda" style="display:inline">(opcional)</span></label>
+          <span class="cp-ayuda" id="adjunto-ayuda">Si lo adjuntas ahora, la cita será más corta. PDF, JPG o PNG, de 10 MB como máximo.</span>
+          <input class="cp-subida" id="documento-adjunto" name="adjunto" type="file"
+            accept=".pdf,.jpg,.jpeg,.png" aria-describedby="adjunto-ayuda">
+        </div>
+
+        <div class="cp-botones">
+          <button class="cp-boton" type="submit">Continuar</button>
+          <a class="cp-boton cp-boton--terciario" href="index.html">Guardar y salir</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { iniciarFormulario } from "../src/formulario.js";
+    document.querySelectorAll("[data-cp-formulario]").forEach(iniciarFormulario);
+  </script>
+</body>
+</html>

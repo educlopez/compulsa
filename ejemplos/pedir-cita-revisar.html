@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Revisa tu solicitud · Pedir cita · Ministerio de Ejemplo</title>
+  <meta name="description" content="Ejemplo de trámite con Compulsa: revisión de respuestas antes de confirmar. Concepto no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .tramite { padding-block: var(--cp-espacio-6) var(--cp-espacio-7); }
+    .tramite__columna { max-width: 48rem; }
+    .volver { display: inline-block; margin-bottom: var(--cp-espacio-5); }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público y no envía datos a ningún sitio.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="index.html">
+          <span class="cp-cabecera__logo">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor tramite">
+    <a class="volver" href="pedir-cita-fecha.html">Volver</a>
+
+    <div class="tramite__columna">
+      <nav class="cp-pasos" aria-label="Progreso del trámite">
+        <p class="cp-pasos__contador">Paso 4 de 4</p>
+        <ol class="cp-pasos__lista">
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Oficina<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Tus datos<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Fecha y hora<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso" aria-current="step">Confirmación</li>
+        </ol>
+      </nav>
+
+      <h1>Revisa tu solicitud</h1>
+      <p>Comprueba que todo está bien antes de confirmar. Los datos de esta página son de ejemplo.</p>
+
+      <h2>Cita</h2>
+      <dl class="cp-respuestas">
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Oficina</dt>
+          <dd class="cp-respuestas__respuesta">Oficina Centro<br>Calle Mayor, 1</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> la oficina</span></a></dd>
+        </div>
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Fecha</dt>
+          <dd class="cp-respuestas__respuesta">Miércoles, 23 de diciembre de 2026, por la mañana</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita-fecha.html">Cambiar<span class="cp-oculto"> la fecha</span></a></dd>
+        </div>
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Motivo</dt>
+          <dd class="cp-respuestas__respuesta">Presentar documentación</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> el motivo</span></a></dd>
+        </div>
+      </dl>
+
+      <h2>Tus datos</h2>
+      <dl class="cp-respuestas">
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Nombre y apellidos</dt>
+          <dd class="cp-respuestas__respuesta">Ana Ejemplo Ejemplo</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> el nombre</span></a></dd>
+        </div>
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">DNI o NIE</dt>
+          <dd class="cp-respuestas__respuesta">00000000T</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> el DNI o NIE</span></a></dd>
+        </div>
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Correo electrónico</dt>
+          <dd class="cp-respuestas__respuesta">ana@ejemplo.es</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> el correo electrónico</span></a></dd>
+        </div>
+        <div class="cp-respuestas__fila">
+          <dt class="cp-respuestas__pregunta">Idioma de atención</dt>
+          <dd class="cp-respuestas__respuesta">Castellano</dd>
+          <dd class="cp-respuestas__accion"><a href="pedir-cita.html">Cambiar<span class="cp-oculto"> el idioma</span></a></dd>
+        </div>
+      </dl>
+
+      <div class="cp-aviso">
+        <p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Importante:</span> si no puedes ir, anula la cita.</p>
+        <p>Así otra persona puede usar ese hueco. Encontrarás el enlace para anularla en el correo de confirmación.</p>
+      </div>
+
+      <div class="cp-botones">
+        <a class="cp-boton" href="pedir-cita-hecho.html">Confirmar cita</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -31,8 +31,13 @@ Mínimos WCAG 2.1: 4,5:1 para texto (1.4.3) y 3:1 para bordes de controles y foc
 | Aviso de error, texto | `--cp-texto` #171b20 | `--cp-error-fondo` #fef0ee | 15,56:1 | 4,5:1 | AAA |
 | Aviso de éxito, texto | `--cp-texto` #171b20 | `--cp-exito-fondo` #e6fae9 | 15,80:1 | 4,5:1 | AAA |
 | Borde de campo con error (no texto) | `--cp-error` #a91518 | `--cp-fondo` #ffffff | 7,50:1 | 3:1 | AA |
+| Panel de confirmación | `--cp-texto-invertido` #ffffff | `--cp-exito` #09672e | 7,04:1 | 4,5:1 | AAA |
+| Etiqueta de estado neutra | `--cp-texto` #171b20 | `--cp-fondo-realce` #ebedf0 | 14,74:1 | 4,5:1 | AAA |
+| Acceso directo, hover | `--cp-enlace` #034da8 | `--cp-accion-fondo` #ecf4fe | 7,19:1 | 4,5:1 | AAA |
+| Acceso directo, detalle en hover | `--cp-texto-suave` #494d54 | `--cp-accion-fondo` #ecf4fe | 7,64:1 | 4,5:1 | AAA |
+| Acceso urgente, detalle | `--cp-texto-suave` #494d54 | `--cp-error-fondo` #fef0ee | 7,60:1 | 4,5:1 | AAA |
 | Borde de campo (no texto) | `--cp-borde-control` #646970 | `--cp-fondo` #ffffff | 5,50:1 | 3:1 | AA |
 | Contorno de foco (no texto) | `--cp-foco-borde` #171b20 | `--cp-fondo` #ffffff | 17,31:1 | 3:1 | AA |
 | Línea del pie (no texto) | `--cp-institucional` #a91518 | `--cp-fondo-suave` #f5f7f9 | 6,98:1 | 3:1 | AA |
 
-Las 28 parejas cumplen.
+Las 33 parejas cumplen.

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cita confirmada · Pedir cita · Ministerio de Ejemplo</title>
+  <meta name="description" content="Ejemplo de trámite con Compulsa: página de confirmación. Concepto no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .tramite { padding-block: var(--cp-espacio-6) var(--cp-espacio-7); }
+    .tramite__columna { max-width: 48rem; }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público y no envía datos a ningún sitio.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="index.html">
+          <span class="cp-cabecera__logo">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor tramite">
+    <div class="tramite__columna">
+      <div class="cp-confirmacion">
+        <h1 class="cp-confirmacion__titulo">Cita confirmada</h1>
+        <p class="cp-confirmacion__cuerpo">Tu número de cita es
+          <strong class="cp-confirmacion__referencia">CIT-2026-0000-EJ</strong></p>
+      </div>
+
+      <p>Te hemos enviado un correo a <strong>ana@ejemplo.es</strong> con el justificante y el enlace para anular la cita.</p>
+
+      <h2>Qué pasa ahora</h2>
+      <p>El miércoles 23 de diciembre de 2026, por la mañana, ve a la Oficina Centro, en la Calle Mayor, 1. Lleva tu documento de identidad y la documentación que vas a presentar.</p>
+      <p>Si llegas más de 15 minutos tarde, puede que tengas que pedir otra cita.</p>
+
+      <h2>Estado de tus solicitudes</h2>
+      <div class="cp-tabla-contenedor" role="region" aria-labelledby="solicitudes-caption" tabindex="0">
+        <table class="cp-tabla">
+          <caption class="cp-tabla__titulo" id="solicitudes-caption">Solicitudes recientes (datos de ejemplo)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Referencia</th>
+              <th scope="col">Trámite</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">CIT-2026-0000-EJ</th><td>Cita para presentar documentación</td><td><span class="cp-estado cp-estado--resuelto">Confirmada</span></td></tr>
+            <tr><th scope="row">SOL-2026-0001-EJ</th><td>Solicitud de certificado</td><td><span class="cp-estado cp-estado--en-curso">En trámite</span></td></tr>
+            <tr><th scope="row">SOL-2026-0002-EJ</th><td>Recurso</td><td><span class="cp-estado cp-estado--pendiente">Falta documentación</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><a href="index.html">Volver al inicio</a></p>
+    </div>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+/*
+ * Accesos directos: las tareas más buscadas, como enlaces grandes.
+ *   Cada acceso dice la tarea con un verbo ("Pedir cita", "Consultar el
+ *   estado de mi solicitud"), no el nombre de la unidad que la gestiona.
+ */
+
+.cp-accesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--cp-espacio-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-acceso,
+.cp-acceso:visited {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--cp-espacio-1);
+  height: 100%;
+  min-height: 4.5rem;
+  padding: var(--cp-espacio-4) var(--cp-espacio-5);
+  border: var(--cp-borde-fino) solid var(--cp-divisor);
+  border-left: 4px solid var(--cp-accion);
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+  text-decoration: none;
+}
+
+.cp-acceso:hover {
+  border-color: var(--cp-accion);
+  background: var(--cp-accion-fondo);
+  color: var(--cp-texto);
+}
+
+.cp-acceso__titulo {
+  color: var(--cp-enlace);
+  font-weight: var(--cp-peso-fuerte);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cp-acceso__detalle {
+  color: var(--cp-texto-suave);
+  font-size: var(--cp-texto-s);
+}
+
+/* Acceso urgente: teléfonos de ayuda y emergencias */
+.cp-acceso--urgente,
+.cp-acceso--urgente:visited {
+  border-left-color: var(--cp-error);
+  background: var(--cp-error-fondo);
+}
+
+.cp-acceso--urgente .cp-acceso__titulo {
+  color: var(--cp-error);
+}

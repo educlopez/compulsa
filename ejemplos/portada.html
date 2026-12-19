@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ministerio de Ejemplo</title>
+  <meta name="description" content="Ejemplo de portada de un ministerio con Compulsa: primero lo que la gente viene a hacer. Concepto no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .portada-busqueda { padding-block: var(--cp-espacio-7); background: var(--cp-fondo-suave); border-bottom: var(--cp-borde-fino) solid var(--cp-divisor); }
+    .portada-busqueda h1 { margin-bottom: var(--cp-espacio-4); }
+    .portada-busqueda .cp-buscador { max-width: 40rem; flex: none; }
+    .portada-busqueda__populares { margin: var(--cp-espacio-4) 0 0; color: var(--cp-texto-suave); }
+    .portada-busqueda__populares a { margin-right: var(--cp-espacio-3); white-space: nowrap; }
+    .portada-bloque { padding-block: var(--cp-espacio-7) 0; }
+    .portada-bloque__cabeza { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cp-espacio-2) var(--cp-espacio-5); margin-bottom: var(--cp-espacio-5); }
+    .portada-bloque__cabeza h2 { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="portada.html">
+          <span class="cp-cabecera__logo">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+      </div>
+    </div>
+    <nav class="cp-navegacion" aria-label="Principal">
+      <div class="cp-contenedor">
+        <ul class="cp-navegacion__lista">
+          <li><a class="cp-navegacion__enlace" href="portada.html" aria-current="page">Inicio</a></li>
+          <li><a class="cp-navegacion__enlace" href="#tramites">Trámites</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Ayudas</a></li>
+          <li><a class="cp-navegacion__enlace" href="#noticias">Noticias</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">El ministerio</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="portada-busqueda" aria-labelledby="que-necesitas">
+      <div class="cp-contenedor">
+        <h1 id="que-necesitas">¿Qué necesitas?</h1>
+        <form class="cp-buscador" role="search" action="#" onsubmit="return false">
+          <label class="cp-oculto" for="buscar">Buscar trámites, ayudas e información</label>
+          <input class="cp-buscador__campo" id="buscar" name="q" type="search" autocomplete="off" placeholder="Por ejemplo: pedir cita, certificado, ayudas">
+          <button class="cp-boton cp-buscador__boton" type="submit">Buscar</button>
+        </form>
+        <p class="portada-busqueda__populares">Lo más buscado:
+          <a href="pedir-cita.html">pedir cita</a>
+          <a href="#">certificados</a>
+          <a href="#">ayudas abiertas</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="cp-contenedor portada-bloque" id="tramites" aria-labelledby="tramites-titulo">
+      <h2 id="tramites-titulo">Trámites más habituales</h2>
+      <ul class="cp-accesos">
+        <li><a class="cp-acceso" href="pedir-cita.html"><span class="cp-acceso__titulo">Pedir cita en una oficina</span><span class="cp-acceso__detalle">Elige oficina, día y hora</span></a></li>
+        <li><a class="cp-acceso" href="pedir-cita-hecho.html"><span class="cp-acceso__titulo">Consultar el estado de una solicitud</span><span class="cp-acceso__detalle">Con tu número de referencia</span></a></li>
+        <li><a class="cp-acceso" href="#"><span class="cp-acceso__titulo">Pedir un certificado</span><span class="cp-acceso__detalle">En línea, en el momento</span></a></li>
+        <li><a class="cp-acceso" href="#"><span class="cp-acceso__titulo">Ver ayudas abiertas</span><span class="cp-acceso__detalle">3 convocatorias con plazo abierto</span></a></li>
+        <li><a class="cp-acceso" href="#"><span class="cp-acceso__titulo">Presentar un recurso</span><span class="cp-acceso__detalle">Plazos y modelos</span></a></li>
+        <li><a class="cp-acceso cp-acceso--urgente" href="#"><span class="cp-acceso__titulo">Teléfono de ayuda 24 horas</span><span class="cp-acceso__detalle">Gratuito y confidencial</span></a></li>
+      </ul>
+    </section>
+
+    <section class="cp-contenedor portada-bloque" aria-labelledby="aviso-titulo">
+      <h2 class="cp-oculto" id="aviso-titulo">Aviso</h2>
+      <div class="cp-aviso cp-aviso--atencion">
+        <p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Plazo abierto:</span> ayudas de ejemplo para 2027.</p>
+        <p>Puedes solicitarlas hasta el 31 de enero de 2027. <a href="#">Requisitos y solicitud</a></p>
+      </div>
+    </section>
+
+    <section class="cp-contenedor portada-bloque" id="noticias" aria-labelledby="noticias-titulo">
+      <div class="portada-bloque__cabeza">
+        <h2 id="noticias-titulo">Noticias</h2>
+        <a href="#">Todas las noticias</a>
+      </div>
+      <ul class="cp-tarjetas">
+        <li class="cp-tarjeta cp-tarjeta--destacada">
+          <h3 class="cp-tarjeta__titulo"><a class="cp-tarjeta__enlace" href="#">Las oficinas amplían el horario de tarde durante enero</a></h3>
+          <p class="cp-tarjeta__resumen">De lunes a jueves, de 16:00 a 19:00, para pedir cita y presentar documentación.</p>
+          <p class="cp-tarjeta__meta"><time datetime="2026-12-18">18 de diciembre de 2026</time></p>
+        </li>
+        <li class="cp-tarjeta">
+          <h3 class="cp-tarjeta__titulo"><a class="cp-tarjeta__enlace" href="#">Nuevo certificado en línea, sin desplazarte</a></h3>
+          <p class="cp-tarjeta__resumen">Se descarga al momento con certificado digital o Cl@ve.</p>
+          <p class="cp-tarjeta__meta"><time datetime="2026-12-15">15 de diciembre de 2026</time></p>
+        </li>
+        <li class="cp-tarjeta">
+          <h3 class="cp-tarjeta__titulo"><a class="cp-tarjeta__enlace" href="#">Resueltas las ayudas de ejemplo de 2026</a></h3>
+          <p class="cp-tarjeta__resumen">Consulta si tu solicitud ha sido aprobada con tu número de referencia.</p>
+          <p class="cp-tarjeta__meta"><time datetime="2026-12-10">10 de diciembre de 2026</time></p>
+        </li>
+        <li class="cp-tarjeta">
+          <h3 class="cp-tarjeta__titulo"><a class="cp-tarjeta__enlace" href="#">Guía en lectura fácil sobre cómo pedir cita</a></h3>
+          <p class="cp-tarjeta__resumen">Explicada paso a paso, con ejemplos.</p>
+          <p class="cp-tarjeta__meta"><time datetime="2026-12-03">3 de diciembre de 2026</time></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__interior">
+      <section aria-labelledby="pie-atencion">
+        <h2 class="cp-pie__titulo" id="pie-atencion">Atención a la ciudadanía</h2>
+        <p class="cp-pie__destacado"><a href="#">Teléfono de información</a></p>
+        <p>De lunes a viernes, de 9:00 a 18:00.</p>
+      </section>
+      <nav aria-labelledby="pie-sitio">
+        <h2 class="cp-pie__titulo" id="pie-sitio">Este sitio</h2>
+        <ul class="cp-pie__lista">
+          <li><a href="#">Mapa del sitio</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Sede electrónica</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-legal">
+        <h2 class="cp-pie__titulo" id="pie-legal">Información legal</h2>
+        <ul class="cp-pie__lista">
+          <li><a href="#">Accesibilidad</a></li>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+
+  <section class="cp-cookies" data-cp-cookies aria-labelledby="cookies-titulo" hidden>
+    <div class="cp-contenedor cp-cookies__interior">
+      <div>
+        <h2 class="cp-cookies__titulo" id="cookies-titulo">Cookies en este sitio</h2>
+        <p class="cp-cookies__texto">Usamos cookies necesarias para que la web funcione. Con tu permiso, también usaremos cookies de análisis para mejorarla.</p>
+      </div>
+      <div class="cp-botones">
+        <button class="cp-boton" type="button" data-cp-cookies-eleccion="aceptar">Aceptar cookies de análisis</button>
+        <button class="cp-boton" type="button" data-cp-cookies-eleccion="rechazar">Rechazar cookies de análisis</button>
+        <a class="cp-boton cp-boton--terciario" href="#" data-cp-cookies-eleccion="configurar">Configurar</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { iniciarAvisoCookies } from "../src/cookies.js";
+    iniciarAvisoCookies();
+  </script>
+</body>
+</html>

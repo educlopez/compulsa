@@ -1,0 +1,31 @@
+/*
+ * Fecha: tres campos (día, mes, año) dentro de un <fieldset>.
+ *   Más fácil de escribir y de leer en voz alta que un selector de
+ *   calendario, y funciona igual en todos los navegadores.
+ *   Usa .cp-entrada en cada campo y data-cp-grupo para agrupar el error.
+ */
+
+.cp-fecha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-espacio-4);
+}
+
+.cp-fecha__parte {
+  display: flex;
+  flex-direction: column;
+}
+
+.cp-fecha__parte .cp-etiqueta {
+  font-weight: var(--cp-peso-normal);
+}
+
+.cp-fecha__parte .cp-entrada {
+  width: 5ch;
+  box-sizing: content-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-fecha__parte--anio .cp-entrada {
+  width: 7ch;
+}
