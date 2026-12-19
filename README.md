@@ -4,6 +4,8 @@
 
 Para que nadie tenga que volver mañana.
 
+**[Ver el sitio](https://educlopez.github.io/compulsa/)** · [Componentes](https://educlopez.github.io/compulsa/componentes.html) · [Antes y después](https://educlopez.github.io/compulsa/ejemplos/antes-despues.html)
+
 > [!IMPORTANT]
 > **Concepto abierto, no oficial.** Compulsa no pertenece a ningún organismo público ni habla en su nombre. Los ejemplos usan un hueco de logo y nombres inventados, nunca el escudo ni la marca de un organismo real.
 
