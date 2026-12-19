@@ -87,4 +87,4 @@ Primera versión de los fundamentos. Próximos pasos:
 
 ## Licencia
 
-[EUPL-1.2](LICENSE), la licencia de código abierto de la Unión Europea para software del sector público. Es compatible con GPL, LGPL, MPL y otras licencias del anexo.
+[MIT](LICENSE). Cualquier organismo, empresa adjudicataria o persona puede copiarlo, adaptarlo y usarlo en su web sin más obligación que conservar el aviso de licencia. Es la misma licencia que GOV.UK Frontend.
