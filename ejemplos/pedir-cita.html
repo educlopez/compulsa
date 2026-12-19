@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tus datos · Pedir cita · Ministerio de Ejemplo</title>
+  <meta name="description" content="Ejemplo de trámite con Compulsa: paso 2 de 4 de una solicitud de cita. Concepto no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .tramite { padding-block: var(--cp-espacio-6) var(--cp-espacio-7); }
+    .tramite__columna { max-width: 40rem; }
+    .volver { display: inline-block; margin-bottom: var(--cp-espacio-5); }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público y no envía datos a ningún sitio.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="index.html">
+          <span class="cp-cabecera__logo">
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor tramite">
+    <a class="volver" href="index.html">Volver</a>
+
+    <div class="tramite__columna">
+      <nav class="cp-pasos" aria-label="Progreso del trámite">
+        <p class="cp-pasos__contador">Paso 2 de 4</p>
+        <ol class="cp-pasos__lista">
+          <li class="cp-pasos__paso cp-pasos__paso--hecho">Oficina<span class="cp-oculto"> (completado)</span></li>
+          <li class="cp-pasos__paso" aria-current="step">Tus datos</li>
+          <li class="cp-pasos__paso">Fecha y hora</li>
+          <li class="cp-pasos__paso">Confirmación</li>
+        </ol>
+      </nav>
+
+      <div class="cp-resumen-errores" data-cp-resumen-errores tabindex="-1" role="alert" aria-labelledby="resumen-titulo" hidden>
+        <h2 class="cp-resumen-errores__titulo" id="resumen-titulo">Hay un problema</h2>
+        <ul class="cp-resumen-errores__lista"></ul>
+      </div>
+
+      <h1>Tus datos</h1>
+
+      <div class="cp-aviso cp-aviso--atencion">
+        <p class="cp-aviso__titulo"><span class="cp-aviso__tipo">Antes de seguir:</span> ten a mano tu documento de identidad.</p>
+        <p>Te lo pediremos en la oficina el día de la cita.</p>
+      </div>
+
+      <form action="#" method="post" data-cp-formulario>
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="nombre">Nombre y apellidos</label>
+          <input class="cp-entrada" id="nombre" name="nombre" type="text" autocomplete="name" required
+            data-cp-error-vacio="Escribe tu nombre y apellidos">
+        </div>
+
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="documento">DNI o NIE</label>
+          <span class="cp-ayuda" id="documento-ayuda">Por ejemplo, 12345678Z o X1234567L</span>
+          <input class="cp-entrada cp-entrada--ancho-dni" id="documento" name="documento" type="text"
+            autocomplete="off" spellcheck="false" autocapitalize="characters" required
+            pattern="[0-9]{8}[A-Za-z]|[XYZxyz][0-9]{7}[A-Za-z]" aria-describedby="documento-ayuda"
+            data-cp-error-vacio="Escribe tu DNI o NIE"
+            data-cp-error-formato="Escribe el DNI o NIE con números y letra, sin espacios ni guiones">
+        </div>
+
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="correo">Correo electrónico</label>
+          <span class="cp-ayuda" id="correo-ayuda">Te enviaremos aquí el justificante de la cita</span>
+          <input class="cp-entrada cp-entrada--ancho-medio" id="correo" name="correo" type="email"
+            autocomplete="email" spellcheck="false" required aria-describedby="correo-ayuda"
+            data-cp-error-vacio="Escribe tu correo electrónico"
+            data-cp-error-formato="Escribe el correo con el formato nombre@ejemplo.es">
+        </div>
+
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="telefono">Teléfono <span class="cp-ayuda" style="display:inline">(opcional)</span></label>
+          <input class="cp-entrada cp-entrada--ancho-telefono" id="telefono" name="telefono" type="tel"
+            autocomplete="tel" pattern="[+0-9 ]{9,15}"
+            data-cp-error-formato="Escribe el teléfono solo con números, por ejemplo 600 000 000">
+        </div>
+
+        <fieldset class="cp-campo" aria-describedby="motivo-ayuda">
+          <legend class="cp-leyenda">¿Para qué es la cita?</legend>
+          <span class="cp-ayuda" id="motivo-ayuda">Elige una opción</span>
+          <div class="cp-opciones">
+            <div class="cp-opcion">
+              <input id="motivo-1" name="motivo" type="radio" value="presentar" required
+                data-cp-error-vacio="Elige para qué es la cita">
+              <label for="motivo-1">Presentar documentación</label>
+            </div>
+            <div class="cp-opcion">
+              <input id="motivo-2" name="motivo" type="radio" value="recoger">
+              <label for="motivo-2">Recoger un documento</label>
+            </div>
+            <div class="cp-opcion">
+              <input id="motivo-3" name="motivo" type="radio" value="informacion" aria-describedby="motivo-3-ayuda">
+              <label for="motivo-3">Pedir información</label>
+              <span class="cp-ayuda" id="motivo-3-ayuda">Muchas consultas se resuelven por teléfono sin cita</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="cp-campo">
+          <label class="cp-etiqueta" for="idioma">Idioma de atención</label>
+          <select class="cp-selector" id="idioma" name="idioma">
+            <option>Castellano</option>
+            <option>Català</option>
+            <option>Euskara</option>
+            <option>Galego</option>
+            <option>Valencià</option>
+            <option>English</option>
+          </select>
+        </div>
+
+        <div class="cp-campo">
+          <div class="cp-opcion">
+            <input id="avisos" name="avisos" type="checkbox">
+            <label for="avisos">Quiero recibir un recordatorio el día antes de la cita</label>
+          </div>
+        </div>
+
+        <div class="cp-botones">
+          <button class="cp-boton" type="submit">Continuar</button>
+          <a class="cp-boton cp-boton--terciario" href="index.html">Guardar y salir</a>
+        </div>
+      </form>
+    </div>
+
+    <section aria-labelledby="oficinas-titulo" style="margin-top: var(--cp-espacio-8)">
+      <h2 id="oficinas-titulo">Oficinas con citas libres</h2>
+      <div class="cp-tabla-contenedor" role="region" aria-labelledby="oficinas-caption" tabindex="0">
+        <table class="cp-tabla">
+          <caption class="cp-tabla__titulo" id="oficinas-caption">Citas libres en los próximos 15 días (datos de ejemplo)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Oficina</th>
+              <th scope="col">Dirección</th>
+              <th scope="col" class="cp-tabla__numero">Citas libres</th>
+              <th scope="col" class="cp-tabla__numero">Primera fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Oficina Centro</th><td>Calle Mayor, 1</td><td class="cp-tabla__numero">42</td><td class="cp-tabla__numero">23/12/2026</td></tr>
+            <tr><th scope="row">Oficina Norte</th><td>Avenida de Ejemplo, 120</td><td class="cp-tabla__numero">7</td><td class="cp-tabla__numero">29/12/2026</td></tr>
+            <tr><th scope="row">Oficina Sur</th><td>Plaza Nueva, 8</td><td class="cp-tabla__numero">0</td><td class="cp-tabla__numero">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { iniciarFormulario } from "../src/formulario.js";
+    document.querySelectorAll("[data-cp-formulario]").forEach(iniciarFormulario);
+  </script>
+</body>
+</html>

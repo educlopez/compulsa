@@ -1,0 +1,129 @@
+/*
+ * Campos de formulario.
+ *   .cp-campo           grupo: etiqueta, ayuda, error y control
+ *   .cp-campo--error    estado con error: barra roja y mensaje
+ *   .cp-entrada         texto, email, teléfono, fecha…
+ *   .cp-selector        <select>
+ *   .cp-area            <textarea>
+ *   .cp-opciones        grupo de radios o casillas dentro de <fieldset>
+ * La etiqueta siempre visible y encima del control. El error se anuncia con
+ * aria-describedby e aria-invalid; nunca solo con color.
+ */
+
+.cp-campo {
+  margin: 0 0 var(--cp-espacio-6);
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.cp-campo--error {
+  padding-left: var(--cp-espacio-4);
+  border-left: 4px solid var(--cp-error);
+}
+
+.cp-etiqueta,
+.cp-leyenda {
+  display: block;
+  margin-bottom: var(--cp-espacio-1);
+  padding: 0;
+  font-weight: var(--cp-peso-fuerte);
+  line-height: 1.3;
+}
+
+/* Leyenda como título de la página cuando el grupo es la única pregunta */
+.cp-leyenda--titulo {
+  margin-bottom: var(--cp-espacio-4);
+  font-size: var(--cp-texto-2xl);
+  line-height: var(--cp-interlineado-titulo);
+}
+
+.cp-ayuda {
+  display: block;
+  margin: 0 0 var(--cp-espacio-2);
+  color: var(--cp-texto-suave);
+}
+
+.cp-mensaje-error {
+  display: block;
+  margin: 0 0 var(--cp-espacio-2);
+  color: var(--cp-error);
+  font-weight: var(--cp-peso-fuerte);
+}
+
+/* ---------- Controles de texto ---------- */
+.cp-entrada,
+.cp-selector,
+.cp-area {
+  display: block;
+  width: 100%;
+  min-height: var(--cp-objetivo-tactil);
+  margin: 0;
+  padding: var(--cp-espacio-2) var(--cp-espacio-3);
+  border: var(--cp-borde-grueso) solid var(--cp-borde-control);
+  border-radius: var(--cp-radio-s);
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+  font: inherit;
+  /* 16 px evita el zoom automático de iOS */
+  font-size: max(16px, var(--cp-texto-m));
+}
+
+.cp-area {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.cp-selector {
+  width: auto;
+  max-width: 100%;
+}
+
+.cp-entrada[aria-invalid="true"],
+.cp-selector[aria-invalid="true"],
+.cp-area[aria-invalid="true"] {
+  border-color: var(--cp-error);
+}
+
+/* Anchos según lo que se espera escribir */
+.cp-entrada--ancho-dni { max-width: 12ch; }
+.cp-entrada--ancho-cp { max-width: 8ch; }
+.cp-entrada--ancho-telefono { max-width: 16ch; }
+.cp-entrada--ancho-medio { max-width: 30ch; }
+
+/* ---------- Radios y casillas ---------- */
+.cp-opciones {
+  display: grid;
+  gap: var(--cp-espacio-3);
+}
+
+.cp-opcion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0 var(--cp-espacio-3);
+}
+
+.cp-opcion input {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--cp-accion);
+  cursor: pointer;
+}
+
+.cp-opcion label {
+  padding-top: 0.05rem;
+  cursor: pointer;
+}
+
+.cp-opcion .cp-ayuda {
+  grid-column: 2;
+  margin: 0;
+}
+
+.cp-opciones--en-linea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-espacio-3) var(--cp-espacio-6);
+}

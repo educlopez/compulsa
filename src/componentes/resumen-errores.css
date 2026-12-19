@@ -1,0 +1,40 @@
+/*
+ * Resumen de errores.
+ *   Encima del formulario, recibe el foco al enviar con errores y enlaza
+ *   con cada campo. El título de la página empieza por "Error:".
+ */
+
+.cp-resumen-errores {
+  margin-bottom: var(--cp-espacio-6);
+  padding: var(--cp-espacio-5);
+  border: 4px solid var(--cp-error);
+  background: var(--cp-fondo);
+}
+
+.cp-resumen-errores:focus-visible {
+  outline: var(--cp-foco-grosor) solid var(--cp-foco-borde);
+  box-shadow: 0 0 0 calc(var(--cp-foco-grosor) * 2) var(--cp-foco);
+}
+
+.cp-resumen-errores[hidden] {
+  display: none;
+}
+
+.cp-resumen-errores__titulo {
+  margin-bottom: var(--cp-espacio-3);
+  font-size: var(--cp-texto-xl);
+}
+
+.cp-resumen-errores__lista {
+  display: grid;
+  gap: var(--cp-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-resumen-errores__lista a,
+.cp-resumen-errores__lista a:visited {
+  color: var(--cp-error);
+  font-weight: var(--cp-peso-fuerte);
+}

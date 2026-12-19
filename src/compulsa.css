@@ -5,3 +5,8 @@
 @import url("./componentes/cabecera.css");
 @import url("./componentes/cookies.css");
 @import url("./componentes/pie.css");
+@import url("./componentes/campo.css");
+@import url("./componentes/resumen-errores.css");
+@import url("./componentes/aviso.css");
+@import url("./componentes/pasos.css");
+@import url("./componentes/tabla.css");

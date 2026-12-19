@@ -25,8 +25,14 @@ Mínimos WCAG 2.1: 4,5:1 para texto (1.4.3) y 3:1 para bordes de controles y foc
 | Mensaje de aviso | `--cp-aviso` #764a05 | `--cp-aviso-fondo` #fef4df | 6,97:1 | 4,5:1 | AA |
 | Mensaje de error | `--cp-error` #a91518 | `--cp-error-fondo` #fef0ee | 6,74:1 | 4,5:1 | AA |
 | Texto de error | `--cp-error` #a91518 | `--cp-fondo` #ffffff | 7,50:1 | 4,5:1 | AAA |
+| Aviso informativo, tipo | `--cp-accion` #034da8 | `--cp-accion-fondo` #ecf4fe | 7,19:1 | 4,5:1 | AAA |
+| Aviso informativo, texto | `--cp-texto` #171b20 | `--cp-accion-fondo` #ecf4fe | 15,65:1 | 4,5:1 | AAA |
+| Aviso de atención, texto | `--cp-texto` #171b20 | `--cp-aviso-fondo` #fef4df | 15,86:1 | 4,5:1 | AAA |
+| Aviso de error, texto | `--cp-texto` #171b20 | `--cp-error-fondo` #fef0ee | 15,56:1 | 4,5:1 | AAA |
+| Aviso de éxito, texto | `--cp-texto` #171b20 | `--cp-exito-fondo` #e6fae9 | 15,80:1 | 4,5:1 | AAA |
+| Borde de campo con error (no texto) | `--cp-error` #a91518 | `--cp-fondo` #ffffff | 7,50:1 | 3:1 | AA |
 | Borde de campo (no texto) | `--cp-borde-control` #646970 | `--cp-fondo` #ffffff | 5,50:1 | 3:1 | AA |
 | Contorno de foco (no texto) | `--cp-foco-borde` #171b20 | `--cp-fondo` #ffffff | 17,31:1 | 3:1 | AA |
 | Línea del pie (no texto) | `--cp-institucional` #a91518 | `--cp-fondo-suave` #f5f7f9 | 6,98:1 | 3:1 | AA |
 
-Las 22 parejas cumplen.
+Las 28 parejas cumplen.

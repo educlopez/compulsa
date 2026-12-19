@@ -1,0 +1,45 @@
+/*
+ * Aviso dentro de la página.
+ *   .cp-aviso                 información
+ *   .cp-aviso--exito          confirmación de una acción
+ *   .cp-aviso--atencion       algo que la persona debe saber antes de seguir
+ *   .cp-aviso--error          algo ha fallado y no depende de la persona
+ * El tipo se dice también en texto (.cp-aviso__tipo), no solo con color.
+ */
+
+.cp-aviso {
+  --cp-aviso-color: var(--cp-accion);
+  --cp-aviso-fondo-color: var(--cp-accion-fondo);
+  margin: 0 0 var(--cp-espacio-6);
+  padding: var(--cp-espacio-4) var(--cp-espacio-5);
+  border-left: 6px solid var(--cp-aviso-color);
+  background: var(--cp-aviso-fondo-color);
+}
+
+.cp-aviso--exito {
+  --cp-aviso-color: var(--cp-exito);
+  --cp-aviso-fondo-color: var(--cp-exito-fondo);
+}
+
+.cp-aviso--atencion {
+  --cp-aviso-color: var(--cp-aviso);
+  --cp-aviso-fondo-color: var(--cp-aviso-fondo);
+}
+
+.cp-aviso--error {
+  --cp-aviso-color: var(--cp-error);
+  --cp-aviso-fondo-color: var(--cp-error-fondo);
+}
+
+.cp-aviso__titulo {
+  margin: 0 0 var(--cp-espacio-1);
+  font-size: var(--cp-texto-m);
+}
+
+.cp-aviso__tipo {
+  color: var(--cp-aviso-color);
+}
+
+.cp-aviso > :last-child {
+  margin-bottom: 0;
+}

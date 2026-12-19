@@ -32,6 +32,11 @@ Cada organismo resuelve por separado los mismos problemas. Compulsa propone reso
 | Cabecera | `src/componentes/cabecera.css` | Franja de 64 px, hueco de logo, buscador, página actual marcada |
 | Aviso de cookies | `src/componentes/cookies.css`, `src/cookies.js` | "Aceptar" y "Rechazar" con el mismo peso; no bloquea la página |
 | Pie | `src/componentes/pie.css` | Atención a la ciudadanía primero, enlaces legales después |
+| Campos de formulario | `src/componentes/campo.css` | Etiqueta siempre visible, ayuda, error enlazado al campo, ancho según el dato |
+| Resumen de errores | `src/componentes/resumen-errores.css`, `src/formulario.js` | Lista de errores con enlace a cada campo; recibe el foco y el título de la página empieza por "Error:" |
+| Aviso | `src/componentes/aviso.css` | Información, éxito, atención y error, con el tipo dicho en texto y no solo con color |
+| Pasos | `src/componentes/pasos.css` | "Paso 2 de 4" siempre visible y paso actual marcado |
+| Tabla | `src/componentes/tabla.css` | Cifras alineadas; en móvil se desplaza dentro de su caja sin ensanchar la página |
 
 La relación completa entre cada problema medido y cada decisión está en [docs/fundamentos.md](docs/fundamentos.md).
 
@@ -54,15 +59,27 @@ Para el aviso de cookies:
 </script>
 ```
 
-La página [`ejemplos/index.html`](ejemplos/index.html) muestra el marcado de cada componente.
+Para validar formularios con los componentes de Compulsa:
+
+```html
+<script type="module">
+  import { iniciarFormulario } from "./src/formulario.js";
+  document.querySelectorAll("[data-cp-formulario]").forEach(iniciarFormulario);
+</script>
+```
+
+Ejemplos con el marcado de cada componente:
+
+- [`ejemplos/index.html`](ejemplos/index.html): fundamentos, botón, cabecera, cookies y pie
+- [`ejemplos/pedir-cita.html`](ejemplos/pedir-cita.html): paso de un trámite con formulario, errores, aviso y tabla
 
 ## Desarrollo
 
 Requiere Node y pnpm. La primera vez, ejecuta `pnpm install`.
 
 ```sh
-pnpm contraste   # contraste WCAG 2.1 de 22 parejas de tokens; escribe docs/contraste.md
-pnpm verificar   # axe WCAG 2.1 A/AA, desbordamiento en móvil, franja y cookies en ejemplos/
+pnpm contraste   # contraste WCAG 2.1 de 28 parejas de tokens; escribe docs/contraste.md
+pnpm verificar   # axe WCAG 2.1 A/AA, desbordamiento en móvil, franja, cookies y errores de formulario en ejemplos/
 pnpm medir       # vuelve a medir las portadas de tools/medicion/ministerios.json
 pnpm resumen     # regenera docs/mediciones.md a partir de la medición
 ```
@@ -81,7 +98,7 @@ pnpm resumen     # regenera docs/mediciones.md a partir de la medición
 
 Primera versión de los fundamentos. Próximos pasos:
 
-1. Componentes de trámite: campos de formulario, errores, pasos de un proceso, avisos, tablas.
+1. Más componentes de trámite: fecha, subida de documentos, resumen de respuestas, página de confirmación.
 2. Sitio de documentación.
 3. Rediseños de ejemplo de webs existentes, con su antes y después.
 

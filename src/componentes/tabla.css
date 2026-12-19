@@ -1,0 +1,49 @@
+/*
+ * Tabla de datos.
+ *   Siempre con <caption>. Las cifras se alinean a la derecha con
+ *   .cp-tabla__numero. En móvil la tabla se desplaza dentro de su
+ *   contenedor (.cp-tabla-contenedor), sin ensanchar la página.
+ */
+
+.cp-tabla-contenedor {
+  max-width: 100%;
+  margin-bottom: var(--cp-espacio-6);
+  overflow-x: auto;
+}
+
+.cp-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.cp-tabla__titulo {
+  margin-bottom: var(--cp-espacio-3);
+  font-size: var(--cp-texto-l);
+  font-weight: var(--cp-peso-fuerte);
+  text-align: left;
+}
+
+.cp-tabla th,
+.cp-tabla td {
+  padding: var(--cp-espacio-3) var(--cp-espacio-4) var(--cp-espacio-3) 0;
+  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
+  text-align: left;
+  vertical-align: top;
+}
+
+.cp-tabla th:last-child,
+.cp-tabla td:last-child {
+  padding-right: 0;
+}
+
+.cp-tabla thead th {
+  border-bottom: var(--cp-borde-grueso) solid var(--cp-texto);
+  font-weight: var(--cp-peso-fuerte);
+}
+
+.cp-tabla .cp-tabla__numero {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -2,14 +2,16 @@
 // desbordamiento en móvil, alto de la franja y aviso de cookies.
 // Guarda capturas en tools/verificar/out/. Sale con 1 si algo falla.
 import { createServer } from "node:http";
-import { readFile, mkdir } from "node:fs/promises";
+import { readFile, mkdir, readdir } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
 const SALIDA = join(RAIZ, "tools/verificar/out");
-const PAGINAS = process.argv.slice(2).length ? process.argv.slice(2) : ["ejemplos/index.html"];
+const PAGINAS = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : (await readdir(join(RAIZ, "ejemplos"))).filter((f) => f.endsWith(".html")).map((f) => `ejemplos/${f}`);
 const LIMITE_MS = 120_000;
 const TIPOS = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
 
@@ -78,6 +80,29 @@ try {
       );
       await p.screenshot({ path: join(SALIDA, `${nombre}-${modo}.png`), fullPage: true });
 
+      // Formularios: enviar vacío y comprobar el estado de error
+      let formulario = null;
+      if (await p.locator("[data-cp-formulario]").count()) {
+        await p.locator('[data-cp-formulario] [type="submit"]').first().click();
+        formulario = await p.evaluate(() => {
+          const resumen = document.querySelector("[data-cp-resumen-errores]");
+          const invalidos = [...document.querySelectorAll('[aria-invalid="true"]')];
+          return {
+            foco: document.activeElement === resumen,
+            enlaces: resumen?.querySelectorAll("a").length ?? 0,
+            titulo: document.title.startsWith("Error:"),
+            mensajes: document.querySelectorAll(".cp-mensaje-error").length,
+            descritos: invalidos.every((c) => (c.getAttribute("aria-describedby") ?? "").includes("-error")),
+            anchoDocumento: document.documentElement.scrollWidth,
+          };
+        });
+        const axeError = await p.evaluate(() =>
+          window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }),
+        );
+        formulario.axe = axeError.violations;
+        await p.screenshot({ path: join(SALIDA, `${nombre}-${modo}-error.png`), fullPage: true });
+      }
+
       const problemas = [];
       if (datos.anchoDocumento > datos.anchoVentana) problemas.push(`desborda: ${datos.anchoDocumento} > ${datos.anchoVentana}`);
       if (datos.franja !== null && datos.franja > 64 && modo === "escritorio") problemas.push(`franja ${datos.franja} px > 64`);
@@ -89,11 +114,21 @@ try {
       }
       for (const v of axeRes.violations) problemas.push(`axe ${v.id} (${v.impact}): ${v.nodes.length} nodo(s)`);
       for (const e of errores) problemas.push(`error JS: ${e}`);
+      if (formulario) {
+        if (!formulario.foco) problemas.push("el resumen de errores no recibe el foco");
+        if (!formulario.enlaces) problemas.push("el resumen de errores no tiene enlaces");
+        if (formulario.enlaces !== formulario.mensajes) problemas.push(`resumen ${formulario.enlaces} enlaces, campos ${formulario.mensajes} mensajes`);
+        if (!formulario.titulo) problemas.push('el título no empieza por "Error:"');
+        if (!formulario.descritos) problemas.push("hay campos inválidos sin aria-describedby al error");
+        if (formulario.anchoDocumento > datos.anchoVentana) problemas.push("con errores, la página se ensancha");
+        for (const v of formulario.axe) problemas.push(`axe con errores ${v.id} (${v.impact}): ${v.nodes.length} nodo(s)`);
+      }
       fallos += problemas.length;
 
       console.log(`\n${pagina} · ${modo}`);
       console.log(`  franja ${datos.franja} px · ancho ${datos.anchoDocumento}/${datos.anchoVentana} · actual "${datos.paginaActual}"`);
       console.log(`  cookies ${datos.cookiesVisible ? datos.cookiesBotones.map((b) => `${b.texto} ${b.ancho}x${b.alto}`).join(" | ") : "ocultas"}`);
+      if (formulario) console.log(`  formulario vacío: ${formulario.enlaces} errores en el resumen, foco ${formulario.foco ? "sí" : "no"}, título ${formulario.titulo ? "sí" : "no"}`);
       console.log(`  axe: ${axeRes.violations.length} violaciones, ${axeRes.passes.length} reglas superadas, ${axeRes.incomplete.length} a revisar a mano`);
       console.log(problemas.length ? problemas.map((x) => `  FALLO ${x}`).join("\n") : "  OK");
       await contexto.close();
