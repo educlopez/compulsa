@@ -5,7 +5,9 @@
   "packageManager": "pnpm@11.28.6",
   "scripts": {
     "medir": "node tools/medicion/medir.mjs",
-    "resumen": "node tools/medicion/resumen.mjs"
+    "resumen": "node tools/medicion/resumen.mjs",
+    "contraste": "node tools/contraste/contraste.mjs",
+    "verificar": "node tools/verificar/verificar.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

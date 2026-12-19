@@ -1,0 +1,124 @@
+/*
+ * Cabecera común.
+ *   Franja: hueco de logo + nombre del organismo + buscador. Máx. 64 px.
+ *   Navegación: marca la página actual con aria-current="page".
+ * En móvil la navegación se desplaza en horizontal dentro de su fila;
+ * la página nunca se ensancha.
+ */
+
+.cp-cabecera {
+  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
+  background: var(--cp-fondo);
+}
+
+/* ---------- Franja ---------- */
+.cp-cabecera__franja {
+  background: var(--cp-franja);
+  color: var(--cp-franja-texto);
+}
+
+.cp-cabecera__franja-interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cp-espacio-3) var(--cp-espacio-5);
+  min-height: 4rem;
+  padding-block: var(--cp-espacio-2);
+}
+
+.cp-cabecera__marca,
+.cp-cabecera__marca:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-espacio-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.cp-cabecera__marca:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Hueco de logo: cada organismo pone aquí su imagen (img o svg) */
+.cp-cabecera__logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--cp-logo-alto);
+}
+
+.cp-cabecera__logo > img,
+.cp-cabecera__logo > svg {
+  width: auto;
+  height: 100%;
+}
+
+.cp-cabecera__organismo {
+  font-size: var(--cp-texto-m);
+  font-weight: var(--cp-peso-fuerte);
+  line-height: 1.2;
+}
+
+/* ---------- Buscador ---------- */
+.cp-buscador {
+  display: flex;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+}
+
+.cp-buscador__campo {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--cp-objetivo-tactil);
+  margin: 0;
+  padding: var(--cp-espacio-2) var(--cp-espacio-3);
+  border: var(--cp-borde-grueso) solid var(--cp-texto);
+  border-right: 0;
+  border-radius: var(--cp-radio-m) 0 0 var(--cp-radio-m);
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+  font: inherit;
+}
+
+.cp-buscador__boton {
+  flex: none;
+  min-width: var(--cp-objetivo-tactil);
+  border-radius: 0 var(--cp-radio-m) var(--cp-radio-m) 0;
+  padding-inline: var(--cp-espacio-4);
+}
+
+/* ---------- Navegación ---------- */
+.cp-navegacion__lista {
+  display: flex;
+  gap: var(--cp-espacio-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.cp-navegacion__enlace,
+.cp-navegacion__enlace:visited {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border-bottom: 4px solid transparent;
+  color: var(--cp-texto);
+  font-weight: var(--cp-peso-fuerte);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.cp-navegacion__enlace:hover {
+  border-bottom-color: var(--cp-divisor);
+  color: var(--cp-accion);
+}
+
+.cp-navegacion__enlace[aria-current="page"] {
+  border-bottom-color: var(--cp-accion);
+  color: var(--cp-accion);
+}

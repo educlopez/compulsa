@@ -1,0 +1,7 @@
+/* Compulsa — hoja única. Importa tokens, base y componentes en orden. */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./componentes/boton.css");
+@import url("./componentes/cabecera.css");
+@import url("./componentes/cookies.css");
+@import url("./componentes/pie.css");

@@ -1,0 +1,53 @@
+/*
+ * Aviso de cookies.
+ *   "Aceptar" y "Rechazar" usan la misma variante, el mismo tamaño y
+ *   aparecen en la primera capa. "Configurar" es la tercera opción.
+ *   No bloquea la página ni la oscurece: se puede leer sin decidir.
+ */
+
+.cp-cookies {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  max-height: 60vh;
+  overflow-y: auto;
+  border-top: var(--cp-borde-grueso) solid var(--cp-texto);
+  background: var(--cp-fondo);
+  box-shadow: 0 -4px 16px oklch(0 0 0 / 0.12);
+}
+
+.cp-cookies[hidden] {
+  display: none;
+}
+
+.cp-cookies__interior {
+  display: grid;
+  gap: var(--cp-espacio-4);
+  padding-block: var(--cp-espacio-5);
+}
+
+@media (min-width: 56em) {
+  .cp-cookies__interior {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--cp-espacio-6);
+  }
+}
+
+.cp-cookies__titulo {
+  margin-bottom: var(--cp-espacio-2);
+  font-size: var(--cp-texto-l);
+}
+
+.cp-cookies__texto {
+  margin: 0;
+}
+
+/* En móvil, botones a lo ancho y en el mismo orden */
+@media (max-width: 40em) {
+  .cp-cookies .cp-botones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

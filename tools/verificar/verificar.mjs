@@ -1,0 +1,107 @@
+// Verifica las páginas de ejemplos/ en Chrome: axe (WCAG 2.1 A/AA),
+// desbordamiento en móvil, alto de la franja y aviso de cookies.
+// Guarda capturas en tools/verificar/out/. Sale con 1 si algo falla.
+import { createServer } from "node:http";
+import { readFile, mkdir } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+
+const RAIZ = fileURLToPath(new URL("../../", import.meta.url));
+const SALIDA = join(RAIZ, "tools/verificar/out");
+const PAGINAS = process.argv.slice(2).length ? process.argv.slice(2) : ["ejemplos/index.html"];
+const LIMITE_MS = 120_000;
+const TIPOS = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
+
+const servidor = createServer(async (req, res) => {
+  const ruta = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^\/+/, "");
+  if (ruta.startsWith("..")) return res.writeHead(403).end();
+  let cuerpo;
+  try {
+    cuerpo = await readFile(join(RAIZ, ruta));
+  } catch {
+    return res.writeHead(404).end();
+  }
+  res.writeHead(200, { "content-type": TIPOS[extname(ruta)] ?? "application/octet-stream" });
+  res.end(cuerpo);
+});
+await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
+const base = `http://127.0.0.1:${servidor.address().port}/`;
+const axe = await readFile(join(RAIZ, "node_modules/axe-core/axe.min.js"), "utf8");
+await mkdir(SALIDA, { recursive: true });
+
+let navegador;
+const temporizador = setTimeout(async () => {
+  console.error(`Tiempo agotado (${LIMITE_MS / 1000} s)`);
+  await navegador?.close().catch(() => {});
+  process.exit(2);
+}, LIMITE_MS);
+
+let fallos = 0;
+try {
+  navegador = await chromium.launch({ channel: "chrome", headless: true });
+  for (const pagina of PAGINAS) {
+    const nombre = pagina.replace(/[/.]/g, "-");
+    for (const [modo, opciones] of [
+      ["escritorio", { viewport: { width: 1440, height: 900 } }],
+      ["movil", { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }],
+    ]) {
+      const contexto = await navegador.newContext(opciones);
+      const p = await contexto.newPage();
+      const errores = [];
+      p.on("pageerror", (e) => errores.push(e.message));
+      await p.goto(base + pagina, { waitUntil: "networkidle" });
+
+      const datos = await p.evaluate(() => {
+        const franja = document.querySelector(".cp-cabecera__franja");
+        const cookies = document.querySelector("[data-cp-cookies]");
+        const botones = cookies ? [...cookies.querySelectorAll("button")] : [];
+        const caja = (el) => el.getBoundingClientRect();
+        return {
+          anchoDocumento: document.documentElement.scrollWidth,
+          anchoVentana: window.innerWidth,
+          franja: franja ? Math.round(caja(franja).height) : null,
+          cookiesVisible: cookies ? !cookies.hidden : false,
+          cookiesBotones: botones.map((b) => ({
+            texto: b.textContent.trim(),
+            clase: b.className,
+            alto: Math.round(caja(b).height),
+            ancho: Math.round(caja(b).width),
+          })),
+          paginaActual: document.querySelector('[aria-current="page"]')?.textContent.trim() ?? null,
+        };
+      });
+
+      await p.addScriptTag({ content: axe });
+      const axeRes = await p.evaluate(() =>
+        window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] }),
+      );
+      await p.screenshot({ path: join(SALIDA, `${nombre}-${modo}.png`), fullPage: true });
+
+      const problemas = [];
+      if (datos.anchoDocumento > datos.anchoVentana) problemas.push(`desborda: ${datos.anchoDocumento} > ${datos.anchoVentana}`);
+      if (datos.franja !== null && datos.franja > 64 && modo === "escritorio") problemas.push(`franja ${datos.franja} px > 64`);
+      if (datos.cookiesVisible) {
+        const [aceptar, rechazar] = datos.cookiesBotones;
+        if (!rechazar) problemas.push("cookies sin Rechazar");
+        else if (aceptar.clase !== rechazar.clase || aceptar.alto !== rechazar.alto)
+          problemas.push("Aceptar y Rechazar no tienen el mismo peso");
+      }
+      for (const v of axeRes.violations) problemas.push(`axe ${v.id} (${v.impact}): ${v.nodes.length} nodo(s)`);
+      for (const e of errores) problemas.push(`error JS: ${e}`);
+      fallos += problemas.length;
+
+      console.log(`\n${pagina} · ${modo}`);
+      console.log(`  franja ${datos.franja} px · ancho ${datos.anchoDocumento}/${datos.anchoVentana} · actual "${datos.paginaActual}"`);
+      console.log(`  cookies ${datos.cookiesVisible ? datos.cookiesBotones.map((b) => `${b.texto} ${b.ancho}x${b.alto}`).join(" | ") : "ocultas"}`);
+      console.log(`  axe: ${axeRes.violations.length} violaciones, ${axeRes.passes.length} reglas superadas, ${axeRes.incomplete.length} a revisar a mano`);
+      console.log(problemas.length ? problemas.map((x) => `  FALLO ${x}`).join("\n") : "  OK");
+      await contexto.close();
+    }
+  }
+} finally {
+  clearTimeout(temporizador);
+  await navegador?.close().catch(() => {});
+  servidor.close();
+}
+process.exit(fallos ? 1 : 0);

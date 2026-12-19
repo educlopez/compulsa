@@ -1,0 +1,108 @@
+/*
+ * Botón — tres variantes, un tamaño.
+ *   .cp-boton                 primario: la acción principal de la pantalla
+ *   .cp-boton--secundario     acciones de igual o menor peso
+ *   .cp-boton--terciario      acción discreta con aspecto de enlace
+ * Alto mínimo 44 px. Usar <button> para acciones y <a> para navegar.
+ */
+
+.cp-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cp-espacio-2);
+  min-height: var(--cp-objetivo-tactil);
+  margin: 0;
+  padding: var(--cp-espacio-2) var(--cp-espacio-5);
+  border: var(--cp-borde-grueso) solid var(--cp-accion);
+  border-radius: var(--cp-radio-m);
+  background: var(--cp-accion);
+  color: var(--cp-texto-invertido);
+  font: inherit;
+  font-weight: var(--cp-peso-fuerte);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--cp-duracion) var(--cp-curva),
+    border-color var(--cp-duracion) var(--cp-curva),
+    color var(--cp-duracion) var(--cp-curva);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cp-boton:visited {
+  color: var(--cp-texto-invertido);
+}
+
+.cp-boton:hover {
+  border-color: var(--cp-accion-hover);
+  background: var(--cp-accion-hover);
+  color: var(--cp-texto-invertido);
+  text-decoration: none;
+}
+
+.cp-boton:active {
+  border-color: var(--cp-accion-activa);
+  background: var(--cp-accion-activa);
+}
+
+.cp-boton:focus-visible {
+  outline: var(--cp-foco-grosor) solid var(--cp-foco-borde);
+  outline-offset: 0;
+  box-shadow: 0 0 0 calc(var(--cp-foco-grosor) * 2) var(--cp-foco);
+  background: var(--cp-accion);
+  color: var(--cp-texto-invertido);
+}
+
+/* Secundario */
+.cp-boton--secundario,
+.cp-boton--secundario:visited,
+.cp-boton--secundario:focus-visible {
+  background: var(--cp-fondo);
+  color: var(--cp-accion);
+}
+
+.cp-boton--secundario:hover {
+  background: var(--cp-accion-fondo);
+  color: var(--cp-accion-hover);
+}
+
+.cp-boton--secundario:active {
+  background: var(--cp-accion-fondo);
+  color: var(--cp-accion-activa);
+}
+
+/* Terciario */
+.cp-boton--terciario,
+.cp-boton--terciario:visited,
+.cp-boton--terciario:focus-visible {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cp-enlace);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cp-boton--terciario:hover,
+.cp-boton--terciario:active {
+  border-color: transparent;
+  background: var(--cp-accion-fondo);
+  color: var(--cp-accion-hover);
+  text-decoration: underline;
+}
+
+/* Desactivado: evitarlo; si se usa, explicar por qué cerca del botón */
+.cp-boton:disabled,
+.cp-boton[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Grupo de botones */
+.cp-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-espacio-3);
+}

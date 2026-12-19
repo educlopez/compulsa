@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compulsa — fundamentos y componentes</title>
+  <meta name="description" content="Tokens y primeros componentes de Compulsa, un sistema de diseño común para webs públicas. Concepto abierto, no oficial.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    /* Estilos solo de esta página de muestra */
+    .muestra { padding-block: var(--cp-espacio-7); border-bottom: var(--cp-borde-fino) solid var(--cp-divisor); }
+    .muestra:last-of-type { border-bottom: 0; }
+    .colores { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--cp-espacio-4); margin: 0; padding: 0; list-style: none; }
+    .color { border: var(--cp-borde-fino) solid var(--cp-divisor); border-radius: var(--cp-radio-m); overflow: hidden; font-size: var(--cp-texto-s); }
+    .color__muestra { height: 4rem; }
+    .color__nombre { display: block; padding: var(--cp-espacio-2) var(--cp-espacio-3) 0; font-family: var(--cp-fuente-mono); }
+    .color__uso { display: block; padding: 0 var(--cp-espacio-3) var(--cp-espacio-2); color: var(--cp-texto-suave); }
+    .escala { display: grid; gap: var(--cp-espacio-3); margin: 0; padding: 0; list-style: none; }
+    .escala li { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: var(--cp-espacio-4); }
+    .escala code { color: var(--cp-texto-suave); font-size: var(--cp-texto-s); }
+    .escala span { line-height: var(--cp-interlineado-titulo); }
+    .nota { color: var(--cp-texto-suave); font-size: var(--cp-texto-s); }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público.</p>
+
+  <header class="cp-cabecera">
+    <div class="cp-cabecera__franja">
+      <div class="cp-contenedor cp-cabecera__franja-interior">
+        <a class="cp-cabecera__marca" href="#">
+          <span class="cp-cabecera__logo">
+            <!-- Hueco de logo: sustituir por la imagen del organismo -->
+            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
+            </svg>
+          </span>
+          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
+        </a>
+        <form class="cp-buscador" role="search" action="#" onsubmit="return false">
+          <label class="cp-oculto" for="buscar">Buscar en el sitio</label>
+          <input class="cp-buscador__campo" id="buscar" name="q" type="search" autocomplete="off" placeholder="Buscar trámites, ayudas, noticias…">
+          <button class="cp-boton cp-buscador__boton" type="submit">Buscar</button>
+        </form>
+      </div>
+    </div>
+    <nav class="cp-navegacion" aria-label="Principal">
+      <div class="cp-contenedor">
+        <ul class="cp-navegacion__lista">
+          <li><a class="cp-navegacion__enlace" href="#" aria-current="page">Inicio</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Trámites</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Ayudas</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Noticias</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">El ministerio</a></li>
+          <li><a class="cp-navegacion__enlace" href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="muestra">
+      <div class="cp-contenedor">
+        <h1>Fundamentos de Compulsa</h1>
+        <p class="cp-entradilla">Un sistema de diseño común: una pieza revisada una vez y válida en todas las webs públicas.</p>
+        <p>Esta página muestra los tokens y los cuatro primeros componentes. Todo es HTML y CSS, sin dependencias ni fuentes descargadas.</p>
+      </div>
+    </section>
+
+    <section class="muestra" aria-labelledby="t-color">
+      <div class="cp-contenedor">
+        <h2 id="t-color">Color</h2>
+        <p>Los componentes solo usan tokens semánticos. Cada pareja de texto y fondo cumple WCAG 2.1 AA; el contraste exacto está en <code>docs/contraste.md</code>.</p>
+        <ul class="colores">
+          <li class="color"><div class="color__muestra" style="background: var(--cp-texto)"></div><span class="color__nombre">--cp-texto</span><span class="color__uso">Texto principal</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-texto-suave)"></div><span class="color__nombre">--cp-texto-suave</span><span class="color__uso">Texto secundario</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-accion)"></div><span class="color__nombre">--cp-accion</span><span class="color__uso">Botones y enlaces</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-franja)"></div><span class="color__nombre">--cp-franja</span><span class="color__uso">Franja de identidad y foco</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-institucional)"></div><span class="color__nombre">--cp-institucional</span><span class="color__uso">Acento del pie</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-exito)"></div><span class="color__nombre">--cp-exito</span><span class="color__uso">Confirmaciones</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-aviso)"></div><span class="color__nombre">--cp-aviso</span><span class="color__uso">Avisos</span></li>
+          <li class="color"><div class="color__muestra" style="background: var(--cp-error)"></div><span class="color__nombre">--cp-error</span><span class="color__uso">Errores</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="muestra" aria-labelledby="t-tipo">
+      <div class="cp-contenedor">
+        <h2 id="t-tipo">Tipografía</h2>
+        <p>Fuente del sistema y seis tamaños en total. El cuerpo nunca baja de 16 px.</p>
+        <ul class="escala">
+          <li><code>3xl · 40 px</code><span style="font-size: var(--cp-texto-3xl); font-weight: 700">Pide tu cita</span></li>
+          <li><code>2xl · 32 px</code><span style="font-size: var(--cp-texto-2xl); font-weight: 700">Pide tu cita</span></li>
+          <li><code>xl · 24 px</code><span style="font-size: var(--cp-texto-xl); font-weight: 700">Pide tu cita</span></li>
+          <li><code>l · 19 px</code><span style="font-size: var(--cp-texto-l)">Pide tu cita</span></li>
+          <li><code>m · 16 px</code><span style="font-size: var(--cp-texto-m)">Pide tu cita</span></li>
+          <li><code>s · 14 px</code><span style="font-size: var(--cp-texto-s)">Pide tu cita</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="muestra" aria-labelledby="t-boton">
+      <div class="cp-contenedor">
+        <h2 id="t-boton">Botón</h2>
+        <p>Tres variantes y un tamaño. Una sola acción primaria por pantalla.</p>
+        <div class="cp-botones">
+          <button class="cp-boton" type="button">Continuar</button>
+          <button class="cp-boton cp-boton--secundario" type="button">Guardar borrador</button>
+          <button class="cp-boton cp-boton--terciario" type="button">Cancelar</button>
+        </div>
+        <p class="nota">Pulsa Tab para ver el foco: amarillo con borde oscuro, igual en todo el sistema.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__interior">
+      <section aria-labelledby="pie-atencion">
+        <h2 class="cp-pie__titulo" id="pie-atencion">Atención a la ciudadanía</h2>
+        <p class="cp-pie__destacado"><a href="#">Teléfono de información</a></p>
+        <p>De lunes a viernes, de 9:00 a 18:00.</p>
+      </section>
+      <nav aria-labelledby="pie-sitio">
+        <h2 class="cp-pie__titulo" id="pie-sitio">Este sitio</h2>
+        <ul class="cp-pie__lista">
+          <li><a href="#">Mapa del sitio</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">Sede electrónica</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="pie-legal">
+        <h2 class="cp-pie__titulo" id="pie-legal">Información legal</h2>
+        <ul class="cp-pie__lista">
+          <li><a href="#">Accesibilidad</a></li>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+
+  <section class="cp-cookies" data-cp-cookies aria-labelledby="cookies-titulo" hidden>
+    <div class="cp-contenedor cp-cookies__interior">
+      <div>
+        <h2 class="cp-cookies__titulo" id="cookies-titulo">Cookies en este sitio</h2>
+        <p class="cp-cookies__texto">Usamos cookies necesarias para que la web funcione. Con tu permiso, también usaremos cookies de análisis para mejorarla.</p>
+      </div>
+      <div class="cp-botones">
+        <button class="cp-boton" type="button" data-cp-cookies-eleccion="aceptar">Aceptar cookies de análisis</button>
+        <button class="cp-boton" type="button" data-cp-cookies-eleccion="rechazar">Rechazar cookies de análisis</button>
+        <a class="cp-boton cp-boton--terciario" href="#" data-cp-cookies-eleccion="configurar">Configurar</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { iniciarAvisoCookies } from "../src/cookies.js";
+    iniciarAvisoCookies();
+  </script>
+</body>
+</html>

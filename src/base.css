@@ -1,0 +1,146 @@
+/* Compulsa — base: reset mínimo, tipografía, enlaces, foco y utilidades */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+  font-family: var(--cp-fuente);
+  font-size: var(--cp-texto-m);
+  line-height: var(--cp-interlineado-texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--cp-espacio-4);
+  font-weight: var(--cp-peso-fuerte);
+  line-height: var(--cp-interlineado-titulo);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--cp-texto-3xl); }
+h2 { font-size: var(--cp-texto-2xl); }
+h3 { font-size: var(--cp-texto-xl); }
+
+@media (max-width: 40em) {
+  h1 { font-size: var(--cp-texto-2xl); }
+  h2 { font-size: var(--cp-texto-xl); }
+  h3 { font-size: var(--cp-texto-l); }
+}
+
+p {
+  margin: 0 0 var(--cp-espacio-4);
+  max-width: var(--cp-medida);
+  text-wrap: pretty;
+}
+
+.cp-entradilla {
+  font-size: var(--cp-texto-l);
+  color: var(--cp-texto-suave);
+}
+
+/* Enlaces: siempre subrayados, nunca solo por color */
+a {
+  color: var(--cp-enlace);
+  text-decoration-thickness: max(1px, 0.0625em);
+  text-underline-offset: 0.15em;
+}
+
+a:visited {
+  color: var(--cp-enlace-visitado);
+}
+
+a:hover {
+  color: var(--cp-accion-hover);
+  text-decoration-thickness: max(3px, 0.1875em);
+}
+
+/* Foco único para todo el sistema */
+:focus-visible {
+  outline: var(--cp-foco-grosor) solid var(--cp-foco-borde);
+  outline-offset: 0;
+  box-shadow: 0 0 0 calc(var(--cp-foco-grosor) * 2) var(--cp-foco);
+}
+
+a:focus-visible {
+  outline: none;
+  background: var(--cp-foco);
+  color: var(--cp-foco-borde);
+  box-shadow: 0 calc(var(--cp-foco-grosor) * -1) var(--cp-foco),
+    0 var(--cp-foco-grosor) var(--cp-foco-borde);
+  text-decoration: none;
+}
+
+/* Contenedor */
+.cp-contenedor {
+  width: 100%;
+  max-width: var(--cp-ancho-max);
+  margin-inline: auto;
+  padding-inline: var(--cp-espacio-4);
+}
+
+@media (min-width: 40em) {
+  .cp-contenedor {
+    padding-inline: var(--cp-espacio-6);
+  }
+}
+
+/* Saltar al contenido: primer elemento de cada página */
+.cp-saltar {
+  position: absolute;
+  left: var(--cp-espacio-2);
+  top: var(--cp-espacio-2);
+  z-index: 10;
+  padding: var(--cp-espacio-2) var(--cp-espacio-4);
+  transform: translateY(-200%);
+}
+
+.cp-saltar:focus-visible {
+  transform: none;
+}
+
+/* Solo para lectores de pantalla */
+.cp-oculto {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Aviso obligatorio en todo ejemplo: concepto, no web oficial */
+.cp-concepto {
+  margin: 0;
+  max-width: none;
+  padding: var(--cp-espacio-2) var(--cp-espacio-4);
+  background: var(--cp-gris-900);
+  color: var(--cp-texto-invertido);
+  font-size: var(--cp-texto-s);
+  text-align: center;
+}
+
+.cp-concepto strong {
+  color: var(--cp-foco);
+}

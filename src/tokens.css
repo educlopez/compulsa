@@ -1,0 +1,123 @@
+/*
+ * Compulsa — tokens
+ *
+ * Primitivos (escalas) y semánticos (uso). Los componentes solo usan los
+ * semánticos. Cada pareja texto/fondo se comprueba con
+ * `pnpm contraste` (WCAG 2.1: 4,5:1 texto, 3:1 controles y foco).
+ */
+
+:root {
+  /* ---------- Primitivos: neutros ---------- */
+  --cp-gris-0: oklch(1 0 0);
+  --cp-gris-50: oklch(0.975 0.003 255);
+  --cp-gris-100: oklch(0.945 0.005 255);
+  --cp-gris-200: oklch(0.9 0.007 255);
+  --cp-gris-600: oklch(0.52 0.012 255);
+  --cp-gris-700: oklch(0.42 0.012 255);
+  --cp-gris-900: oklch(0.22 0.012 255);
+
+  /* ---------- Primitivos: acción (azul) ---------- */
+  --cp-azul-50: oklch(0.965 0.016 255);
+  --cp-azul-700: oklch(0.44 0.16 258);
+  --cp-azul-800: oklch(0.36 0.13 258);
+  --cp-azul-900: oklch(0.29 0.105 258);
+
+  /* ---------- Primitivos: institucional ---------- */
+  --cp-amarillo-300: oklch(0.87 0.165 92);
+  --cp-rojo-700: oklch(0.47 0.18 27);
+
+  /* ---------- Primitivos: estados ---------- */
+  --cp-verde-50: oklch(0.965 0.03 150);
+  --cp-verde-700: oklch(0.45 0.12 150);
+  --cp-ambar-50: oklch(0.97 0.03 85);
+  --cp-ambar-800: oklch(0.45 0.095 70);
+  --cp-rojo-50: oklch(0.965 0.016 27);
+
+  /* ---------- Semánticos: superficie y texto ---------- */
+  --cp-fondo: var(--cp-gris-0);
+  --cp-fondo-suave: var(--cp-gris-50);
+  --cp-fondo-realce: var(--cp-gris-100);
+  --cp-texto: var(--cp-gris-900);
+  --cp-texto-suave: var(--cp-gris-700);
+  --cp-texto-invertido: var(--cp-gris-0);
+  --cp-divisor: var(--cp-gris-200);
+  --cp-borde-control: var(--cp-gris-600);
+
+  /* ---------- Semánticos: acción y enlace ---------- */
+  --cp-accion: var(--cp-azul-700);
+  --cp-accion-hover: var(--cp-azul-800);
+  --cp-accion-activa: var(--cp-azul-900);
+  --cp-accion-fondo: var(--cp-azul-50);
+  --cp-enlace: var(--cp-azul-700);
+  --cp-enlace-visitado: oklch(0.42 0.15 305);
+
+  /* Foco: amarillo con borde oscuro, visible sobre cualquier fondo */
+  --cp-foco: var(--cp-amarillo-300);
+  --cp-foco-borde: var(--cp-gris-900);
+
+  /* ---------- Semánticos: identidad ---------- */
+  --cp-franja: var(--cp-amarillo-300);
+  --cp-franja-texto: var(--cp-gris-900);
+  --cp-institucional: var(--cp-rojo-700);
+
+  /* ---------- Semánticos: estados ---------- */
+  --cp-exito: var(--cp-verde-700);
+  --cp-exito-fondo: var(--cp-verde-50);
+  --cp-aviso: var(--cp-ambar-800);
+  --cp-aviso-fondo: var(--cp-ambar-50);
+  --cp-error: var(--cp-rojo-700);
+  --cp-error-fondo: var(--cp-rojo-50);
+
+  /* ---------- Tipografía ----------
+   * Fuente del sistema: 0 KB descargados, sin nombres duplicados.
+   * Seis tamaños en total. Cuerpo nunca por debajo de 16 px.
+   */
+  --cp-fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --cp-fuente-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --cp-texto-s: 0.875rem;   /* 14 px: metadatos, pie */
+  --cp-texto-m: 1rem;       /* 16 px: cuerpo */
+  --cp-texto-l: 1.1875rem;  /* 19 px: entradilla */
+  --cp-texto-xl: 1.5rem;    /* 24 px: h3 */
+  --cp-texto-2xl: 2rem;     /* 32 px: h2 */
+  --cp-texto-3xl: 2.5rem;   /* 40 px: h1 */
+
+  --cp-interlineado-titulo: 1.2;
+  --cp-interlineado-texto: 1.5;
+  --cp-peso-normal: 400;
+  --cp-peso-fuerte: 700;
+  --cp-medida: 68ch;
+
+  /* ---------- Espaciado (base 4 px) ---------- */
+  --cp-espacio-1: 0.25rem;
+  --cp-espacio-2: 0.5rem;
+  --cp-espacio-3: 0.75rem;
+  --cp-espacio-4: 1rem;
+  --cp-espacio-5: 1.5rem;
+  --cp-espacio-6: 2rem;
+  --cp-espacio-7: 3rem;
+  --cp-espacio-8: 4rem;
+
+  /* ---------- Forma ---------- */
+  --cp-radio-s: 2px;
+  --cp-radio-m: 4px;
+  --cp-borde-fino: 1px;
+  --cp-borde-grueso: 2px;
+  --cp-foco-grosor: 3px;
+
+  /* ---------- Tamaños ---------- */
+  --cp-ancho-max: 75rem;
+  --cp-objetivo-tactil: 2.75rem; /* 44 px */
+  --cp-logo-alto: 2.5rem;        /* 40 px; la franja no pasa de 64 px */
+
+  /* ---------- Movimiento ---------- */
+  --cp-duracion: 120ms;
+  --cp-curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cp-duracion: 0ms;
+  }
+}
