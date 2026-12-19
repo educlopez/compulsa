@@ -1,0 +1,10 @@
+# Cooldown: skip packages published less than 2 days ago.
+minimumReleaseAge: 2880
+
+# Block transitive deps from git repos or raw tarball URLs.
+blockExoticSubdeps: true
+
+# Postinstall/build scripts allowlist (pnpm blocks all by default).
+allowBuilds: {}
+
+overrides: {}
