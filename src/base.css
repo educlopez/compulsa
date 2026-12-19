@@ -144,3 +144,21 @@ a:focus-visible {
 .cp-concepto strong {
   color: var(--cp-foco);
 }
+
+/* Código */
+code,
+pre {
+  font-family: var(--cp-fuente-mono);
+  font-size: 0.9em;
+}
+
+pre {
+  max-width: 100%;
+  margin: 0 0 var(--cp-espacio-5);
+  padding: var(--cp-espacio-4);
+  overflow-x: auto;
+  border: var(--cp-borde-fino) solid var(--cp-divisor);
+  border-radius: var(--cp-radio-m);
+  background: var(--cp-fondo-suave);
+  line-height: 1.5;
+}

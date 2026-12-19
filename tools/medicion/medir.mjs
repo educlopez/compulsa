@@ -1,5 +1,5 @@
 // Mide la portada de cada web ministerial en escritorio (1440 px) y móvil (390 px).
-// Uso: pnpm medir [id ...]   (sin ids mide todas las de ministerios.json)
+// Uso: pnpm medir [id ...] [id=url ...]   (sin ids mide todas las de ministerios.json)
 // Salida: tools/medicion/out/<id>.json, capturas y resumen.json
 
 import { chromium } from "playwright";
@@ -318,7 +318,20 @@ async function main() {
   await mkdir(SHOTS, { recursive: true });
   const all = JSON.parse(await readFile(join(here, "ministerios.json"), "utf8"));
   const wanted = process.argv.slice(2);
-  const sites = wanted.length ? all.filter((s) => wanted.includes(s.id)) : all;
+  // "id=url" mide una página que no está en ministerios.json (por ejemplo,
+  // un ejemplo de Compulsa) y guarda el resultado en out/extra/.
+  const extra = wanted
+    .filter((w) => w.includes("="))
+    .map((w) => {
+      const [id, url] = w.split(/=(.*)/s);
+      return { id, nombre: id, url, extra: true };
+    });
+  const ids = wanted.filter((w) => !w.includes("="));
+  const sites = [
+    ...(ids.length || !extra.length ? all.filter((s) => !ids.length || ids.includes(s.id)) : []),
+    ...extra,
+  ];
+  await mkdir(join(OUT, "extra"), { recursive: true });
   const browser = await chromium.launch({ channel: "chrome", headless: true });
   const fecha = new Date().toISOString();
   try {
@@ -331,7 +344,7 @@ async function main() {
       } catch (error) {
         result.error = String(error.message || error);
       }
-      await writeFile(join(OUT, `${site.id}.json`), JSON.stringify(result, null, 2));
+      await writeFile(join(OUT, site.extra ? "extra" : "", `${site.id}.json`), JSON.stringify(result, null, 2));
       console.log(`${site.id}: ${result.error || (result.escritorio?.ok ? "ok" : result.escritorio?.error)} (${Math.round((Date.now() - started) / 1000)} s)`);
     }
   } finally {

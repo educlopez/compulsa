@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antes y después · Compulsa</title>
+  <meta name="description" content="Portadas ministeriales medidas el 18-12-2026 frente a la portada de ejemplo de Compulsa, medida con la misma herramienta.">
+  <link rel="stylesheet" href="../src/compulsa.css">
+  <style>
+    .ad { padding-block: var(--cp-espacio-6) var(--cp-espacio-7); }
+    .ad section { margin-top: var(--cp-espacio-8); }
+    .ad__par { display: grid; gap: var(--cp-espacio-5); margin: 0; }
+    @media (min-width: 56em) { .ad__par { grid-template-columns: 1fr 1fr; align-items: start; } }
+    .ad__par--movil { max-width: 52rem; }
+    .ad figure { margin: 0; }
+    .ad figure img { width: 100%; height: auto; border: var(--cp-borde-fino) solid var(--cp-divisor); }
+    .ad figcaption { margin-top: var(--cp-espacio-2); font-size: var(--cp-texto-s); color: var(--cp-texto-suave); }
+    .ad figcaption strong { color: var(--cp-texto); }
+    .ad__mejor { color: var(--cp-exito); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <a class="cp-saltar cp-boton" href="#contenido">Saltar al contenido</a>
+
+  <p class="cp-concepto"><strong>Concepto no oficial.</strong> Compulsa no pertenece a ningún organismo público. Las capturas de webs reales se muestran como análisis.</p>
+
+  <main id="contenido" tabindex="-1" class="cp-contenedor ad">
+    <nav class="cp-migas" aria-label="Migas de pan">
+      <ol class="cp-migas__lista">
+        <li class="cp-migas__elemento"><a href="index.html">Compulsa</a></li>
+        <li class="cp-migas__elemento"><span aria-current="page">Antes y después</span></li>
+      </ol>
+    </nav>
+
+    <h1>Antes y después</h1>
+    <p class="cp-entradilla">Las portadas de cuatro ministerios frente a la <a href="portada.html">portada de ejemplo de Compulsa</a>, medidas con la misma herramienta y las mismas condiciones.</p>
+    <p>Medición del 18-12-2026 con <code>tools/medicion/medir.mjs</code>: Chrome sin interfaz, escritorio a 1440×900 y móvil a 390×844, sin aceptar cookies. La portada de Compulsa se midió servida en local, así que el peso es comparable pero el tiempo de carga no. Su logo es un hueco: un logo real en SVG añadiría unos pocos KB.</p>
+
+    <section aria-labelledby="t-cifras">
+      <h2 id="t-cifras">Las cifras</h2>
+      <div class="cp-tabla-contenedor" role="region" aria-labelledby="cifras-caption" tabindex="0">
+        <table class="cp-tabla">
+          <caption class="cp-tabla__titulo" id="cifras-caption">Portadas medidas el 18-12-2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Portada</th>
+              <th scope="col" class="cp-tabla__numero">Franja (px)</th>
+              <th scope="col" class="cp-tabla__numero">Peso</th>
+              <th scope="col" class="cp-tabla__numero">Tamaños de texto</th>
+              <th scope="col" class="cp-tabla__numero">Estilos de botón</th>
+              <th scope="col" class="cp-tabla__numero">Fuentes descargadas</th>
+              <th scope="col">Rechazar cookies</th>
+              <th scope="col" class="cp-tabla__numero">Ancho en móvil (px)</th>
+              <th scope="col" class="cp-tabla__numero">Errores axe</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sanidad</th><td class="cp-tabla__numero">130</td><td class="cp-tabla__numero">10,6 MB</td><td class="cp-tabla__numero">7</td><td class="cp-tabla__numero">6</td><td class="cp-tabla__numero">14</td><td>No</td><td class="cp-tabla__numero">390</td><td class="cp-tabla__numero">3</td></tr>
+            <tr><th scope="row">Trabajo y Economía Social</th><td class="cp-tabla__numero">130</td><td class="cp-tabla__numero">14,7 MB</td><td class="cp-tabla__numero">12</td><td class="cp-tabla__numero">1</td><td class="cp-tabla__numero">1</td><td>No</td><td class="cp-tabla__numero">769</td><td class="cp-tabla__numero">1</td></tr>
+            <tr><th scope="row">Hacienda</th><td class="cp-tabla__numero">130</td><td class="cp-tabla__numero">15,3 MB</td><td class="cp-tabla__numero">17</td><td class="cp-tabla__numero">7</td><td class="cp-tabla__numero">2</td><td>No</td><td class="cp-tabla__numero">390</td><td class="cp-tabla__numero">5</td></tr>
+            <tr><th scope="row">Interior</th><td class="cp-tabla__numero">130</td><td class="cp-tabla__numero">3,9 MB</td><td class="cp-tabla__numero">16</td><td class="cp-tabla__numero">4</td><td class="cp-tabla__numero">13</td><td>Aviso no detectado</td><td class="cp-tabla__numero">390</td><td class="cp-tabla__numero">7</td></tr>
+            <tr><th scope="row">Compulsa (ejemplo)</th><td class="cp-tabla__numero ad__mejor">64</td><td class="cp-tabla__numero ad__mejor">0,045 MB</td><td class="cp-tabla__numero ad__mejor">7*</td><td class="cp-tabla__numero ad__mejor">3</td><td class="cp-tabla__numero ad__mejor">0</td><td class="ad__mejor">Sí, con el mismo peso</td><td class="cp-tabla__numero ad__mejor">390</td><td class="cp-tabla__numero ad__mejor">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cp-ayuda">* Los 6 tamaños de la escala más el texto de 10 px del hueco de logo, que desaparece al poner un logo real. "Errores axe" cuenta elementos con incumplimientos WCAG 2.1 A/AA detectados automáticamente; una revisión manual encontraría más. Todas las cifras de los ministerios están en <a href="https://github.com/educlopez/compulsa/blob/main/docs/mediciones.md">docs/mediciones.md</a>.</p>
+    </section>
+
+    <section aria-labelledby="t-cookies">
+      <h2 id="t-cookies">Aviso de cookies</h2>
+      <p>Sanidad muestra un único botón, "Aceptar", y avisa de que seguir navegando cuenta como aceptación. En Compulsa, "Aceptar" y "Rechazar" tienen el mismo estilo, el mismo tamaño y están en la primera capa.</p>
+      <div class="ad__par">
+        <figure>
+          <img src="img/antes-despues/sanidad-escritorio.jpg" width="1200" height="750" loading="lazy" alt="Portada de Sanidad en escritorio. Arriba, una barra gris con el aviso de cookies y un solo botón, Aceptar.">
+          <figcaption><strong>Antes:</strong> portada de Sanidad, <a href="https://www.sanidad.gob.es/home.htm">sanidad.gob.es</a>, 18-12-2026.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/antes-despues/compulsa-escritorio.jpg" width="1200" height="750" loading="lazy" alt="Portada de ejemplo de Compulsa en escritorio, con la búsqueda arriba, accesos a trámites y el aviso de cookies abajo con dos botones iguales.">
+          <figcaption><strong>Después:</strong> <a href="portada.html">portada de ejemplo de Compulsa</a>.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-movil">
+      <h2 id="t-movil">Móvil</h2>
+      <p>En un móvil de 390 px, la portada de Trabajo mide 769 px de ancho: parte del contenido queda fuera de la pantalla y obliga a desplazarse en horizontal. La de Compulsa cabe en el ancho de la pantalla, y <code>pnpm verificar</code> falla si alguna página se ensancha.</p>
+      <div class="ad__par ad__par--movil">
+        <figure>
+          <img src="img/antes-despues/trabajo-movil.jpg" width="462" height="1000" loading="lazy" alt="Portada de Trabajo y Economía Social en móvil, con los accesos superiores apretados y el texto de los botones montado.">
+          <figcaption><strong>Antes:</strong> portada de Trabajo y Economía Social, <a href="https://www.mites.gob.es/">mites.gob.es</a>, primera pantalla, 18-12-2026.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/antes-despues/compulsa-movil.jpg" width="462" height="1000" loading="lazy" alt="Portada de ejemplo de Compulsa en móvil, con la pregunta Qué necesitas, el buscador y el aviso de cookies con los dos botones a lo ancho.">
+          <figcaption><strong>Después:</strong> <a href="portada.html">portada de ejemplo de Compulsa</a>, primera pantalla.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-como">
+      <h2 id="t-como">Cómo repetir la medición</h2>
+      <pre tabindex="0"><code>pnpm medir sanidad trabajo hacienda interior
+pnpm medir compulsa-portada=http://127.0.0.1:4321/ejemplos/portada.html</code></pre>
+    </section>
+  </main>
+
+  <footer class="cp-pie">
+    <div class="cp-contenedor cp-pie__legal">
+      <p>Compulsa · Concepto abierto, no oficial</p>
+    </div>
+  </footer>
+</body>
+</html>
