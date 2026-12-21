@@ -59,6 +59,7 @@
   --cp-franja: var(--cp-amarillo-300);
   --cp-franja-texto: var(--cp-gris-900);
   --cp-institucional: var(--cp-rojo-700);
+  --cp-franja-remate: oklch(0.76 0.155 75);
 
   /* ---------- Semánticos: estados ---------- */
   --cp-exito: var(--cp-verde-700);
@@ -109,11 +110,17 @@
   /* ---------- Tamaños ---------- */
   --cp-ancho-max: 75rem;
   --cp-objetivo-tactil: 2.75rem; /* 44 px */
-  --cp-logo-alto: 2.5rem;        /* 40 px; la franja no pasa de 64 px */
+  --cp-emblema-alto: 3rem;       /* 48 px en escritorio, 40 px en móvil */
 
   /* ---------- Movimiento ---------- */
   --cp-duracion: 120ms;
   --cp-curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (max-width: 63.99em) {
+  :root {
+    --cp-emblema-alto: 2.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

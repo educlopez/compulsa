@@ -2,3 +2,4 @@ node_modules/
 tools/medicion/out/
 .DS_Store
 tools/verificar/out/
+tools/inventario/out/

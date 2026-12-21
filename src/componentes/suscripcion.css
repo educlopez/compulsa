@@ -1,0 +1,38 @@
+/*
+ * Suscripción al boletín: un campo, un botón y qué vas a recibir.
+ */
+
+.cp-suscripcion {
+  display: grid;
+  gap: var(--cp-espacio-4) var(--cp-espacio-6);
+  padding: var(--cp-espacio-6);
+  background: var(--cp-accion-fondo);
+}
+
+@media (min-width: 56em) {
+  .cp-suscripcion {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.cp-suscripcion__titulo {
+  margin-bottom: var(--cp-espacio-2);
+  font-size: var(--cp-texto-xl);
+}
+
+.cp-suscripcion p {
+  margin: 0;
+}
+
+.cp-suscripcion__formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--cp-espacio-3);
+}
+
+.cp-suscripcion__formulario .cp-campo {
+  flex: 1 1 16rem;
+  margin: 0;
+}

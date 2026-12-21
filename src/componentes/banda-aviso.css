@@ -1,0 +1,38 @@
+/*
+ * Banda de aviso: información de interés general bajo la cabecera
+ * (una emergencia, un cambio de plazo, una incidencia del servicio).
+ *   Un solo mensaje, fijo, sin rotar. Si hay varios, va el más urgente
+ *   y un enlace a la lista.
+ */
+
+.cp-banda-aviso {
+  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
+  background: var(--cp-aviso-fondo);
+  color: var(--cp-texto);
+}
+
+.cp-banda-aviso__interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cp-espacio-1) var(--cp-espacio-3);
+  padding-block: var(--cp-espacio-3);
+}
+
+.cp-banda-aviso p {
+  margin: 0;
+  max-width: none;
+}
+
+.cp-banda-aviso__tipo {
+  color: var(--cp-aviso);
+  font-weight: var(--cp-peso-fuerte);
+}
+
+.cp-banda-aviso--urgente {
+  background: var(--cp-error-fondo);
+}
+
+.cp-banda-aviso--urgente .cp-banda-aviso__tipo {
+  color: var(--cp-error);
+}
