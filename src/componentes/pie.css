@@ -57,3 +57,91 @@
   margin: 0;
   max-width: none;
 }
+
+/* ---------- Redes sociales ---------- */
+.cp-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-redes a,
+.cp-redes a:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cp-objetivo-tactil);
+  height: var(--cp-objetivo-tactil);
+  border: var(--cp-borde-fino) solid var(--cp-divisor);
+  border-radius: 50%;
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-redes a:hover {
+    border-color: var(--cp-accion);
+    color: var(--cp-accion);
+  }
+}
+
+.cp-redes svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: currentColor;
+}
+
+/* ---------- Financiación (fondos europeos, planes) ---------- */
+.cp-pie__financiacion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cp-espacio-4) var(--cp-espacio-6);
+  padding-block: var(--cp-espacio-5);
+  border-top: var(--cp-borde-fino) solid var(--cp-divisor);
+}
+
+.cp-pie__financiacion p {
+  margin: 0;
+  color: var(--cp-texto-suave);
+}
+
+/* Hueco para cada logo de financiación: alto fijo, ancho libre */
+.cp-pie__logo {
+  display: inline-flex;
+  align-items: center;
+  height: 3rem;
+}
+
+.cp-pie__logo > img,
+.cp-pie__logo > svg {
+  width: auto;
+  height: 100%;
+}
+
+/* ---------- Fila final: marca y enlaces legales ---------- */
+.cp-pie__final {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cp-espacio-4) var(--cp-espacio-6);
+  padding-block: var(--cp-espacio-5);
+  border-top: var(--cp-borde-fino) solid var(--cp-divisor);
+}
+
+.cp-pie__final .cp-marca {
+  padding: 0;
+}
+
+.cp-pie__legales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cp-espacio-1) var(--cp-espacio-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

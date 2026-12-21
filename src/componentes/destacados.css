@@ -1,0 +1,101 @@
+/*
+ * Destacados: lo que el organismo quiere que se vea, sin carrusel.
+ *
+ * 21 de 24 portadas usan un carrusel que rota solo; quien llega ve una sola
+ * pieza y el resto pasa sin que nadie lo lea ni lo pueda parar. Aquí se ven
+ * a la vez: uno principal y hasta tres secundarios.
+ */
+
+.cp-destacados {
+  display: grid;
+  gap: var(--cp-espacio-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 56em) {
+  .cp-destacados {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .cp-destacado--principal {
+    grid-row: span 3;
+  }
+}
+
+.cp-destacado {
+  position: relative;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: var(--cp-espacio-4);
+  align-items: start;
+}
+
+.cp-destacado__imagen {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--cp-fondo-realce);
+}
+
+.cp-destacado__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-espacio-1);
+}
+
+.cp-destacado__antetitulo {
+  margin: 0;
+  color: var(--cp-institucional);
+  font-size: var(--cp-texto-s);
+  font-weight: var(--cp-peso-fuerte);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cp-destacado__titulo {
+  margin: 0;
+  font-size: var(--cp-texto-l);
+  line-height: 1.3;
+}
+
+.cp-destacado__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cp-destacado__enlace:focus-visible::after {
+  outline: var(--cp-foco-grosor) solid var(--cp-foco-borde);
+  box-shadow: 0 0 0 calc(var(--cp-foco-grosor) * 2) var(--cp-foco);
+}
+
+.cp-destacado__resumen {
+  margin: 0;
+  color: var(--cp-texto-suave);
+}
+
+/* Principal: imagen grande encima */
+.cp-destacado--principal {
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: var(--cp-espacio-4);
+  border-bottom: 4px solid var(--cp-institucional);
+}
+
+.cp-destacado--principal .cp-destacado__imagen {
+  aspect-ratio: 16 / 9;
+}
+
+.cp-destacado--principal .cp-destacado__titulo {
+  font-size: var(--cp-texto-2xl);
+  line-height: var(--cp-interlineado-titulo);
+}
+
+@media (max-width: 40em) {
+  .cp-destacado--principal .cp-destacado__titulo {
+    font-size: var(--cp-texto-xl);
+  }
+}

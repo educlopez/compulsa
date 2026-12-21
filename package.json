@@ -7,7 +7,9 @@
     "medir": "node tools/medicion/medir.mjs",
     "resumen": "node tools/medicion/resumen.mjs",
     "contraste": "node tools/contraste/contraste.mjs",
-    "verificar": "node tools/verificar/verificar.mjs"
+    "verificar": "node tools/verificar/verificar.mjs",
+    "inventario": "node tools/inventario/inventario.mjs",
+    "inventario:resumen": "node tools/inventario/resumen.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

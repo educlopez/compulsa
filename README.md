@@ -7,7 +7,7 @@ Para que nadie tenga que volver mañana.
 **[Ver el sitio](https://educlopez.github.io/compulsa/)** · [Componentes](https://educlopez.github.io/compulsa/componentes.html) · [Antes y después](https://educlopez.github.io/compulsa/ejemplos/antes-despues.html)
 
 > [!IMPORTANT]
-> **Concepto abierto, no oficial.** Compulsa no pertenece a ningún organismo público ni habla en su nombre. Los ejemplos usan un hueco de logo y nombres inventados, nunca el escudo ni la marca de un organismo real.
+> **Concepto abierto, no oficial.** Compulsa no pertenece a ningún organismo público ni habla en su nombre. Los ejemplos usan un emblema y nombres inventados, nunca el escudo ni la marca de un organismo real.
 
 ## Por qué
 
@@ -31,9 +31,9 @@ Cada organismo resuelve por separado los mismos problemas. Compulsa propone reso
 | Tokens | `src/tokens.css` | Color en OKLCH con contraste comprobado, 6 tamaños de texto, espaciado, foco único |
 | Base | `src/base.css` | Tipografía, enlaces subrayados, "Saltar al contenido" |
 | Botón | `src/componentes/boton.css` | 3 variantes y 1 tamaño, de 44 px de alto como mínimo |
-| Cabecera | `src/componentes/cabecera.css` | Franja de 64 px, hueco de logo, buscador, página actual marcada |
+| Cabecera | `src/componentes/cabecera.css`, `src/cabecera.js` | Una sola anatomía para todos: emblema y nombre, idiomas, sede electrónica, buscador y menú con desplegables dentro de la franja; en móvil, Buscar y Menú |
 | Aviso de cookies | `src/componentes/cookies.css`, `src/cookies.js` | "Aceptar" y "Rechazar" con el mismo peso; no bloquea la página |
-| Pie | `src/componentes/pie.css` | Atención a la ciudadanía primero, enlaces legales después |
+| Pie | `src/componentes/pie.css` | Atención a la ciudadanía primero, redes sociales, hueco para logos de financiación y enlaces legales |
 | Campos de formulario | `src/componentes/campo.css` | Etiqueta siempre visible, ayuda, error enlazado al campo, ancho según el dato |
 | Resumen de errores | `src/componentes/resumen-errores.css`, `src/formulario.js` | Lista de errores con enlace a cada campo; recibe el foco y el título de la página empieza por "Error:" |
 | Aviso | `src/componentes/aviso.css` | Información, éxito, atención y error, con el tipo dicho en texto y no solo con color |
@@ -47,6 +47,11 @@ Cada organismo resuelve por separado los mismos problemas. Compulsa propone reso
 | Tarjeta | `src/componentes/tarjeta.css` | Noticias en dos tamaños, con toda la tarjeta clicable |
 | Accesos directos | `src/componentes/accesos.css` | Las tareas más buscadas, con verbo |
 | Migas de pan | `src/componentes/migas.css` | Dónde estás, con la página actual sin enlace |
+| Banda de aviso | `src/componentes/banda-aviso.css` | Un aviso para todo el sitio debajo de la cabecera, con el tipo dicho en texto |
+| Destacados | `src/componentes/destacados.css` | Sustituye al carrusel: uno principal y hasta tres secundarios, todos visibles y sin movimiento |
+| Agenda | `src/componentes/agenda.css` | Actos con fecha legible también para lectores de pantalla |
+| Lista de enlaces | `src/componentes/enlaces.css` | Áreas y organismos con una línea que dice qué hay dentro |
+| Suscripción | `src/componentes/suscripcion.css` | Boletín con solo el correo y sin casillas premarcadas |
 
 La relación completa entre cada problema medido y cada decisión está en [docs/fundamentos.md](docs/fundamentos.md).
 
@@ -58,6 +63,15 @@ Copia `src/` en tu proyecto y enlaza la hoja única:
 
 ```html
 <link rel="stylesheet" href="src/compulsa.css">
+```
+
+Para la cabecera (idiomas, buscador, submenús y menú en móvil; sin JavaScript cada apartado es un enlace normal):
+
+```html
+<script type="module">
+  import { iniciarCabecera } from "./src/cabecera.js";
+  iniciarCabecera();
+</script>
 ```
 
 Para el aviso de cookies:
@@ -80,7 +94,7 @@ Para validar formularios con los componentes de Compulsa:
 
 El catálogo [`componentes.html`](componentes.html) muestra cada componente con su código y sus reglas de uso. Ejemplos de páginas completas:
 
-- [`ejemplos/portada.html`](ejemplos/portada.html): portada de un ministerio, con la búsqueda y los trámites primero
+- [`ejemplos/portada.html`](ejemplos/portada.html): portada de un ministerio inventado con las secciones que tienen la mayoría de las 24 portadas reales, con la búsqueda y los trámites primero
 - [`ejemplos/pedir-cita.html`](ejemplos/pedir-cita.html): trámite de cuatro pasos, hasta la confirmación
 - [`ejemplos/antes-despues.html`](ejemplos/antes-despues.html): cuatro portadas reales frente a la de Compulsa, con la misma medición
 - [`ejemplos/index.html`](ejemplos/index.html): fundamentos de color, tipografía y botón
@@ -97,6 +111,8 @@ pnpm verificar   # axe WCAG 2.1 A/AA, desbordamiento en móvil, franja, cookies 
 pnpm medir       # vuelve a medir las portadas de tools/medicion/ministerios.json
 pnpm medir id=url   # mide cualquier otra página con los mismos criterios
 pnpm resumen     # regenera docs/mediciones.md a partir de la medición
+pnpm inventario  # inventario de piezas de cada portada (cabecera, menú, secciones, pie)
+pnpm inventario:resumen   # regenera docs/inventario.md
 ```
 
 `pnpm verificar` y `pnpm medir` usan el Chrome instalado en el sistema.
@@ -106,12 +122,13 @@ pnpm resumen     # regenera docs/mediciones.md a partir de la medición
 - [Análisis de partida](docs/analisis.md): problemas detectados y su comprobación
 - [Fuentes](docs/fuentes.md): cada dato contrastado con su fuente primaria
 - [Mediciones](docs/mediciones.md): datos propios de las 24 portadas
+- [Inventario](docs/inventario.md): qué piezas lleva cada portada y con qué componente se cubre
 - [Fundamentos](docs/fundamentos.md): de cada problema a cada decisión
 - [Contraste](docs/contraste.md): contraste de los tokens, generado
 
 ## Estado
 
-Primera versión completa: tokens, 18 componentes, un trámite de principio a fin, una portada, el catálogo y el antes y después. Lo siguiente:
+Primera versión completa: tokens, 23 componentes, un trámite de principio a fin, una portada, el catálogo y el antes y después. Lo siguiente:
 
 1. Probar los componentes con lectores de pantalla (VoiceOver, NVDA) y con personas usuarias; axe solo detecta una parte de los problemas.
 2. Publicar el paquete en npm.

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Componentes · Compulsa</title>
   <meta name="description" content="Catálogo de componentes de Compulsa: cada uno con ejemplo, código y cuándo usarlo.">
   <link rel="stylesheet" href="src/compulsa.css">
@@ -62,6 +63,11 @@
           <li><a href="#tarjeta">Tarjeta</a></li>
           <li><a href="#accesos">Accesos directos</a></li>
           <li><a href="#migas">Migas de pan</a></li>
+          <li><a href="#banda-aviso">Banda de aviso</a></li>
+          <li><a href="#destacados">Destacados</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#enlaces">Lista de enlaces</a></li>
+          <li><a href="#suscripcion">Suscripción</a></li>
         </ul>
       </nav>
 
@@ -89,32 +95,85 @@
           <h2 id="h-cabecera">Cabecera</h2>
           <div class="componente__uso">
             <div><h3>Cuándo usarlo</h3><ul><li>En todas las páginas, igual en todos los organismos.</li><li>En un trámite, sin buscador ni navegación, para no distraer.</li></ul></div>
-            <div><h3>Reglas</h3><ul><li>La franja no pasa de 64 px en escritorio.</li><li>El logo va en el hueco, con 40 px de alto.</li><li>La página actual lleva <code>aria-current="page"</code>.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Misma anatomía en todos: emblema y nombre del organismo, idiomas, sede electrónica, buscador y menú dentro de la franja.</li><li>El emblema mide 48 px de alto en escritorio y 40 px en móvil (<code>--cp-emblema-alto</code>).</li><li>En móvil quedan emblema, Buscar y Menú.</li><li>La página actual lleva <code>aria-current="page"</code>.</li></ul></div>
           </div>
           <div class="doc-ejemplo doc-ejemplo--franja" data-codigo>
             <header class="cp-cabecera">
-              <div class="cp-cabecera__franja">
-                <div class="cp-contenedor cp-cabecera__franja-interior">
-                  <a class="cp-cabecera__marca" href="#cabecera">
-                    <span class="cp-cabecera__logo"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg></span>
-                    <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
-                  </a>
+              <div class="cp-contenedor cp-cabecera__interior">
+                <a class="cp-marca" href="ejemplos/portada.html">
+                  <span class="cp-marca__emblema"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518"/><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#a91518"/></svg></span>
+                  <span class="cp-marca__texto"><span class="cp-marca__organismo">Ministerio de Ejemplo</span></span>
+                </a>
+                <div class="cp-cabecera__movil">
+                  <button class="cp-utilidad" type="button" data-cp-desplegable="fijo" aria-controls="cabecera-busqueda"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12.5 12.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button>
+                  <button class="cp-utilidad" type="button" data-cp-menu-movil aria-controls="cabecera-navegacion"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-cp-texto>Menú</span></button>
+                </div>
+                <ul class="cp-utilidades">
+                  <li>
+                    <button class="cp-utilidad" type="button" data-cp-desplegable aria-controls="cabecera-idiomas"><span class="cp-oculto">Idioma: </span>Castellano<span class="cp-flecha" aria-hidden="true"></span></button>
+                    <ul class="cp-idiomas" id="cabecera-idiomas">
+                      <li><a href="#" lang="es" hreflang="es" aria-current="true">Castellano</a></li>
+                      <li><a href="#" lang="ca" hreflang="ca">Català</a></li>
+                      <li><a href="#" lang="eu" hreflang="eu">Euskara</a></li>
+                      <li><a href="#" lang="gl" hreflang="gl">Galego</a></li>
+                      <li><a href="#" lang="ca" hreflang="ca">Valencià</a></li>
+                      <li><a href="#" lang="en" hreflang="en">English</a></li>
+                    </ul>
+                  </li>
+                  <li><a class="cp-utilidad" href="#">Sede electrónica</a></li>
+                  <li class="cp-utilidades__buscar"><button class="cp-utilidad" type="button" data-cp-desplegable="fijo" aria-controls="cabecera-busqueda"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m12.5 12.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Buscar</span></button></li>
+                </ul>
+                <nav class="cp-navegacion" id="cabecera-navegacion" aria-label="Principal">
+                  <ul class="cp-navegacion__lista">
+                  <li class="cp-navegacion__elemento">
+                    <a class="cp-navegacion__enlace" href="#" data-cp-submenu="submenu-ministerio">El ministerio</a>
+                    <ul class="cp-submenu" id="submenu-ministerio">
+                      <li><a href="#">Ministra o ministro</a></li>
+                      <li><a href="#">Organigrama</a></li>
+                      <li><a href="#">Funciones</a></li>
+                      <li><a href="#">Organismos adscritos</a></li>
+                      <li><a href="#">Normativa</a></li>
+                    </ul>
+                  </li>
+                  <li class="cp-navegacion__elemento">
+                    <a class="cp-navegacion__enlace" href="#" data-cp-submenu="submenu-servicios">Servicios a la ciudadanía</a>
+                    <ul class="cp-submenu" id="submenu-servicios">
+                      <li><a href="ejemplos/pedir-cita.html">Trámites</a></li>
+                      <li><a href="#">Ayudas y subvenciones</a></li>
+                      <li><a href="#">Empleo público</a></li>
+                      <li><a href="#">Atención a la ciudadanía</a></li>
+                    </ul>
+                  </li>
+                  <li class="cp-navegacion__elemento">
+                    <a class="cp-navegacion__enlace" href="#" data-cp-submenu="submenu-areas">Áreas de actuación</a>
+                    <ul class="cp-submenu" id="submenu-areas">
+                      <li><a href="#">Área de ejemplo uno</a></li>
+                      <li><a href="#">Área de ejemplo dos</a></li>
+                      <li><a href="#">Área de ejemplo tres</a></li>
+                    </ul>
+                  </li>
+                  <li class="cp-navegacion__elemento">
+                    <a class="cp-navegacion__enlace" href="#" data-cp-submenu="submenu-comunicacion">Comunicación</a>
+                    <ul class="cp-submenu" id="submenu-comunicacion">
+                      <li><a href="#">Noticias</a></li>
+                      <li><a href="#">Agenda</a></li>
+                      <li><a href="#">Multimedia</a></li>
+                      <li><a href="#">Contacto de prensa</a></li>
+                    </ul>
+                  </li>
+                  <li class="cp-navegacion__elemento"><a class="cp-navegacion__enlace" href="#">Transparencia</a></li>
+                  </ul>
+                </nav>
+              </div>
+              <div class="cp-cabecera__busqueda" id="cabecera-busqueda">
+                <div class="cp-contenedor">
                   <form class="cp-buscador" role="search" action="#" onsubmit="return false">
-                    <label class="cp-oculto" for="doc-buscar">Buscar en el sitio</label>
-                    <input class="cp-buscador__campo" id="doc-buscar" type="search" placeholder="Buscar trámites, ayudas…">
+                    <label class="cp-oculto" for="cabecera-buscar">Buscar en el sitio</label>
+                    <input class="cp-buscador__campo" id="cabecera-buscar" name="q" type="search" autocomplete="off" placeholder="Buscar trámites, ayudas, noticias…">
                     <button class="cp-boton cp-buscador__boton" type="submit">Buscar</button>
                   </form>
                 </div>
               </div>
-              <nav class="cp-navegacion" aria-label="Principal (ejemplo)">
-                <div class="cp-contenedor">
-                  <ul class="cp-navegacion__lista">
-                    <li><a class="cp-navegacion__enlace" href="#cabecera" aria-current="page">Inicio</a></li>
-                    <li><a class="cp-navegacion__enlace" href="#cabecera">Trámites</a></li>
-                    <li><a class="cp-navegacion__enlace" href="#cabecera">Noticias</a></li>
-                  </ul>
-                </div>
-              </nav>
             </header>
           </div>
         </section>
@@ -385,13 +444,172 @@
             </nav>
           </div>
         </section>
+
+        <section class="componente" id="banda-aviso" aria-labelledby="h-banda-aviso">
+          <h2 id="h-banda-aviso">Banda de aviso</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Información que afecta a todo el sitio durante un tiempo: cierres, caídas de la sede, plazos.</li><li>Con <code>cp-banda-aviso--urgente</code> solo para emergencias.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Una sola banda, debajo de la cabecera.</li><li>El tipo va escrito en texto, no solo en color.</li><li>Se retira cuando deja de aplicar.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-banda-aviso" role="region" aria-label="Aviso (ejemplo)">
+              <div class="cp-banda-aviso__interior">
+                <p><span class="cp-banda-aviso__tipo">Información de interés:</span> las oficinas cierran el 24 y el 31 de diciembre por la tarde.</p>
+                <a href="#banda-aviso">Horarios de Navidad</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="componente" id="destacados" aria-labelledby="h-destacados">
+          <h2 id="h-destacados">Destacados</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Portada: lo que el organismo quiere que se vea esta semana.</li><li>Sustituye al carrusel que pasa solo, presente en 21 de las 24 portadas medidas.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Uno principal y hasta tres secundarios, todos visibles a la vez.</li><li>Nada se mueve solo.</li><li>La imagen es decorativa (<code>alt=""</code>); el título es el enlace.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <ul class="cp-destacados">
+              <li class="cp-destacado cp-destacado--principal">
+                <img class="cp-destacado__imagen" src="ejemplos/img/portada/destacado.svg" width="1600" height="900" alt="">
+                <div class="cp-destacado__cuerpo">
+                  <p class="cp-destacado__antetitulo">Plan de ejemplo 2027</p>
+                  <h3 class="cp-destacado__titulo"><a class="cp-destacado__enlace" href="#destacados">Un plan para que todos los trámites se puedan hacer en línea antes de 2028</a></h3>
+                  <p class="cp-destacado__resumen">Qué cambia, en qué plazos y cómo puedes participar en la consulta pública.</p>
+                </div>
+              </li>
+              <li class="cp-destacado">
+                <img class="cp-destacado__imagen" src="ejemplos/img/portada/ayudas.svg" width="800" height="600" alt="">
+                <div class="cp-destacado__cuerpo">
+                  <p class="cp-destacado__antetitulo">Ayudas</p>
+                  <h3 class="cp-destacado__titulo"><a class="cp-destacado__enlace" href="#destacados">Abiertas las ayudas de ejemplo para 2027</a></h3>
+                </div>
+              </li>
+              <li class="cp-destacado">
+                <img class="cp-destacado__imagen" src="ejemplos/img/portada/oficinas.svg" width="800" height="600" alt="">
+                <div class="cp-destacado__cuerpo">
+                  <p class="cp-destacado__antetitulo">Oficinas</p>
+                  <h3 class="cp-destacado__titulo"><a class="cp-destacado__enlace" href="#destacados">Horario de tarde ampliado durante enero</a></h3>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="componente" id="agenda" aria-labelledby="h-agenda">
+          <h2 id="h-agenda">Agenda</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Actos con fecha: presentaciones, jornadas, reuniones públicas.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>La fecha va en <code>&lt;time datetime&gt;</code> y completa para lectores de pantalla.</li><li>Hora, lugar y si hay retransmisión en una línea.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <ol class="cp-agenda">
+              <li class="cp-agenda__acto">
+                <time class="cp-agenda__fecha" datetime="2026-12-21"><span class="cp-agenda__dia" aria-hidden="true">21</span><span class="cp-agenda__mes" aria-hidden="true">dic</span><span class="cp-oculto">21 de diciembre de 2026</span></time>
+                <div><h3 class="cp-agenda__titulo"><a class="cp-agenda__enlace" href="#agenda">Presentación del plan de ejemplo 2027</a></h3><p class="cp-agenda__detalle">10:00 · Sede central · Retransmisión en directo</p></div>
+              </li>
+              <li class="cp-agenda__acto">
+                <time class="cp-agenda__fecha" datetime="2027-01-12"><span class="cp-agenda__dia" aria-hidden="true">12</span><span class="cp-agenda__mes" aria-hidden="true">ene</span><span class="cp-oculto">12 de enero de 2027</span></time>
+                <div><h3 class="cp-agenda__titulo"><a class="cp-agenda__enlace" href="#agenda">Jornada abierta sobre la sede electrónica</a></h3><p class="cp-agenda__detalle">17:00 · Oficina Centro · Inscripción gratuita</p></div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="componente" id="enlaces" aria-labelledby="h-enlaces">
+          <h2 id="h-enlaces">Lista de enlaces</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Áreas de actuación, organismos adscritos, sitios relacionados.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Cada enlace con una línea que diga qué hay dentro.</li><li>Texto, no logos: los logos sueltos no dicen adónde llevan.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <ul class="cp-enlaces">
+              <li><a href="#enlaces">Participación pública</a><span class="cp-enlaces__detalle">Consultas abiertas y cerradas</span></li>
+              <li><a href="#enlaces">Estadísticas y datos abiertos</a><span class="cp-enlaces__detalle">Series, informes y descargas</span></li>
+              <li><a href="#enlaces">Cooperación internacional</a><span class="cp-enlaces__detalle">Proyectos y acuerdos</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="componente" id="suscripcion" aria-labelledby="h-suscripcion">
+          <h2 id="h-suscripcion">Suscripción</h2>
+          <div class="componente__uso">
+            <div><h3>Cuándo usarlo</h3><ul><li>Boletín de novedades al final de la portada.</li></ul></div>
+            <div><h3>Reglas</h3><ul><li>Di qué llega y cada cuánto.</li><li>Solo el correo; nada de casillas premarcadas.</li></ul></div>
+          </div>
+          <div class="doc-ejemplo" data-codigo>
+            <div class="cp-suscripcion">
+              <div>
+                <h3 class="cp-suscripcion__titulo">Recibe las novedades</h3>
+                <p>Un correo a la semana con ayudas abiertas, plazos y noticias. Puedes darte de baja cuando quieras.</p>
+              </div>
+              <form class="cp-suscripcion__formulario" action="#" onsubmit="return false">
+                <div class="cp-campo">
+                  <label class="cp-etiqueta" for="doc-boletin-correo">Correo electrónico</label>
+                  <input class="cp-entrada" id="doc-boletin-correo" type="email" autocomplete="email" spellcheck="false">
+                </div>
+                <button class="cp-boton" type="submit">Suscribirme</button>
+              </form>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
 
   <footer class="cp-pie">
-    <div class="cp-contenedor cp-pie__legal">
-      <p>Compulsa · Concepto abierto, no oficial · <a href="https://github.com/educlopez/compulsa">Código en GitHub</a></p>
+    <div class="cp-contenedor">
+      <div class="cp-pie__interior">
+        <section aria-labelledby="pie-atencion">
+          <h2 class="cp-pie__titulo" id="pie-atencion">Atención a la ciudadanía</h2>
+          <p class="cp-pie__destacado"><a href="#">Teléfono de información</a></p>
+          <p>De lunes a viernes, de 9:00 a 18:00. <a href="#">Otras formas de contacto</a></p>
+        </section>
+        <nav aria-labelledby="pie-ministerio">
+          <h2 class="cp-pie__titulo" id="pie-ministerio">El ministerio</h2>
+          <ul class="cp-pie__lista">
+            <li><a href="#">Organigrama</a></li>
+            <li><a href="#">Sede electrónica</a></li>
+            <li><a href="#">Transparencia</a></li>
+            <li><a href="#">Empleo público</a></li>
+          </ul>
+        </nav>
+        <nav aria-labelledby="pie-sitio">
+          <h2 class="cp-pie__titulo" id="pie-sitio">Este sitio</h2>
+          <ul class="cp-pie__lista">
+            <li><a href="#">Mapa web</a></li>
+            <li><a href="#">Guía de navegación</a></li>
+            <li><a href="#">Suscripciones y RSS</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </nav>
+        <section aria-labelledby="pie-redes">
+          <h2 class="cp-pie__titulo" id="pie-redes">Síguenos</h2>
+          <ul class="cp-redes">
+          <li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
+          <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a></li>
+          <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+          <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+          <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+          <li><a href="#" aria-label="Bluesky"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg></a></li>
+          </ul>
+        </section>
+      </div>
+      <div class="cp-pie__financiacion">
+        <p>Financiado por:</p>
+        <span class="cp-pie__logo"><svg viewBox="0 0 160 48" role="img" aria-label="Hueco para el logo de financiación" focusable="false"><rect x="1" y="1" width="158" height="46" rx="4" fill="#fff" stroke="#646970" stroke-width="1.5" stroke-dasharray="4 3"/><text x="80" y="29" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" fill="#494d54">Logo de financiación</text></svg></span>
+        <span class="cp-pie__logo"><svg viewBox="0 0 160 48" role="img" aria-label="Hueco para el logo de financiación" focusable="false"><rect x="1" y="1" width="158" height="46" rx="4" fill="#fff" stroke="#646970" stroke-width="1.5" stroke-dasharray="4 3"/><text x="80" y="29" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" fill="#494d54">Logo de financiación</text></svg></span>
+      </div>
+      <div class="cp-pie__final">
+        <a class="cp-marca" href="ejemplos/portada.html"><span class="cp-marca__emblema"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518"/><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#a91518"/></svg></span><span class="cp-marca__texto"><span class="cp-marca__organismo">Ministerio de Ejemplo</span></span></a>
+        <ul class="cp-pie__legales">
+          <li><a href="#">Accesibilidad</a></li>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Mapa web</a></li>
+        </ul>
+      </div>
+      <p class="cp-pie__legal">Compulsa · Concepto abierto, no oficial</p>
     </div>
   </footer>
 
@@ -412,6 +630,10 @@
       detalles.append(resumen, pre);
       ejemplo.after(detalles);
     }
+  </script>
+<script type="module">
+    import { iniciarCabecera } from "./src/cabecera.js";
+    iniciarCabecera();
   </script>
 </body>
 </html>

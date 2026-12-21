@@ -1,5 +1,5 @@
 // Verifica index.html, componentes.html y las páginas de ejemplos/ en Chrome: axe (WCAG 2.1 A/AA),
-// desbordamiento en móvil, alto de la franja y aviso de cookies.
+// desbordamiento en móvil, alto de la cabecera y aviso de cookies.
 // Guarda capturas en tools/verificar/out/. Sale con 1 si algo falla.
 import { createServer } from "node:http";
 import { readFile, mkdir, readdir } from "node:fs/promises";
@@ -59,7 +59,7 @@ try {
       await p.goto(base + pagina, { waitUntil: "networkidle" });
 
       const datos = await p.evaluate(() => {
-        const franja = document.querySelector(".cp-cabecera__franja");
+        const franja = document.querySelector(".cp-cabecera");
         const cookies = document.querySelector("[data-cp-cookies]");
         const botones = cookies ? [...cookies.querySelectorAll("button")] : [];
         const caja = (el) => el.getBoundingClientRect();
@@ -113,7 +113,9 @@ try {
       const anchoEsperado = opciones.viewport.width;
       if (datos.anchoDocumento > anchoEsperado || datos.anchoVentana > anchoEsperado)
         problemas.push(`desborda: ${Math.max(datos.anchoDocumento, datos.anchoVentana)} > ${anchoEsperado}`);
-      if (datos.franja !== null && datos.franja > 64 && modo === "escritorio") problemas.push(`franja ${datos.franja} px > 64`);
+      // Cabecera completa (emblema, utilidades, menú y remate): 120 px en escritorio, 80 px en móvil con el menú cerrado
+      const limite = modo === "escritorio" ? 120 : 80;
+      if (datos.franja !== null && datos.franja > limite) problemas.push(`cabecera ${datos.franja} px > ${limite}`);
       if (datos.cookiesVisible) {
         const [aceptar, rechazar] = datos.cookiesBotones;
         if (!rechazar) problemas.push("cookies sin Rechazar");
@@ -134,7 +136,7 @@ try {
       fallos += problemas.length;
 
       console.log(`\n${pagina} · ${modo}`);
-      console.log(`  franja ${datos.franja} px · ancho ${datos.anchoDocumento}/${datos.anchoVentana} · actual "${datos.paginaActual}"`);
+      console.log(`  cabecera ${datos.franja} px · ancho ${datos.anchoDocumento}/${datos.anchoVentana} · actual "${datos.paginaActual}"`);
       console.log(`  cookies ${datos.cookiesVisible ? datos.cookiesBotones.map((b) => `${b.texto} ${b.ancho}x${b.alto}`).join(" | ") : "ocultas"}`);
       if (formulario) console.log(`  formulario vacío: ${formulario.enlaces} errores en el resumen, foco ${formulario.foco ? "sí" : "no"}, título ${formulario.titulo ? "sí" : "no"}`);
       console.log(`  axe: ${axeRes.violations.length} violaciones, ${axeRes.passes.length} reglas superadas, ${axeRes.incomplete.length} a revisar a mano${axeRes.incomplete.length ? ` (${axeRes.incomplete.map((r) => r.id).join(", ")})` : ""}`);

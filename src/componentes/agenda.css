@@ -1,0 +1,69 @@
+/*
+ * Agenda: próximos actos, con fecha legible de un vistazo.
+ *   La fecha va en <time datetime> y el bloque de día y mes es visual:
+ *   el texto completo de la fecha queda para lectores de pantalla.
+ */
+
+.cp-agenda {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-agenda__acto {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--cp-espacio-4);
+  align-items: start;
+  padding-block: var(--cp-espacio-4);
+  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
+}
+
+.cp-agenda__acto:first-child {
+  padding-top: 0;
+}
+
+.cp-agenda__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: var(--cp-espacio-2);
+  border-top: 4px solid var(--cp-institucional);
+  background: var(--cp-fondo-suave);
+  line-height: 1;
+  text-align: center;
+}
+
+.cp-agenda__dia {
+  font-size: var(--cp-texto-xl);
+  font-weight: var(--cp-peso-fuerte);
+  font-variant-numeric: tabular-nums;
+}
+
+.cp-agenda__mes {
+  margin-top: var(--cp-espacio-1);
+  color: var(--cp-texto-suave);
+  font-size: var(--cp-texto-s);
+  text-transform: uppercase;
+}
+
+.cp-agenda__titulo {
+  margin: 0 0 var(--cp-espacio-1);
+  font-size: var(--cp-texto-m);
+  line-height: 1.35;
+}
+
+.cp-agenda__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cp-agenda__detalle {
+  margin: 0;
+  color: var(--cp-texto-suave);
+  font-size: var(--cp-texto-s);
+}

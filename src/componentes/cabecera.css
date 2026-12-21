@@ -1,68 +1,318 @@
 /*
  * Cabecera común.
- *   Franja: hueco de logo + nombre del organismo + buscador. Máx. 64 px.
- *   Navegación: marca la página actual con aria-current="page".
- * En móvil la navegación se desplaza en horizontal dentro de su fila;
- * la página nunca se ensancha.
+ *
+ * Misma anatomía que las cabeceras ministeriales de hoy (inventario de 24
+ * portadas, docs/inventario.md), resuelta una sola vez:
+ *   - Franja amarilla con emblema y nombre del organismo en dos líneas.
+ *   - Arriba a la derecha: idioma, sede electrónica y buscar.
+ *   - Debajo, dentro de la franja: menú principal con desplegables.
+ *   - Remate inferior rojo y amarillo.
+ * Con menos de 64em de ancho disponible (container query, no la ventana):
+ * emblema, nombre, "Buscar" y "Menú"; el menú se abre en vertical.
+ * Sin JavaScript todo queda visible y usable; src/cabecera.js añade los
+ * desplegables (html.cp-js).
  */
 
 .cp-cabecera {
-  border-bottom: var(--cp-borde-fino) solid var(--cp-divisor);
-  background: var(--cp-fondo);
-}
-
-/* ---------- Franja ---------- */
-.cp-cabecera__franja {
+  container: cabecera / inline-size;
+  position: relative;
+  z-index: 15;
   background: var(--cp-franja);
   color: var(--cp-franja-texto);
 }
 
-.cp-cabecera__franja-interior {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--cp-espacio-3) var(--cp-espacio-5);
-  min-height: 4rem;
-  padding-block: var(--cp-espacio-2);
+/* Remate inferior: rojo, amarillo oscuro, rojo */
+.cp-cabecera::after {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--cp-institucional) 0 25%,
+    var(--cp-franja-remate) 25% 75%,
+    var(--cp-institucional) 75% 100%
+  );
 }
 
-.cp-cabecera__marca,
-.cp-cabecera__marca:visited {
+.cp-cabecera__interior {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "marca utilidades"
+    "marca navegacion";
+  align-items: center;
+  column-gap: var(--cp-espacio-6);
+  padding-block: var(--cp-espacio-3) 0;
+}
+
+/* ---------- Marca: emblema + nombre ---------- */
+.cp-marca,
+.cp-marca:visited {
+  grid-area: marca;
   display: inline-flex;
   align-items: center;
   gap: var(--cp-espacio-3);
+  justify-self: start;
+  padding-block: var(--cp-espacio-1) var(--cp-espacio-3);
   color: inherit;
   text-decoration: none;
 }
 
-.cp-cabecera__marca:hover {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+@media (hover: hover) and (pointer: fine) {
+  .cp-marca:hover .cp-marca__organismo {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
 }
 
-/* Hueco de logo: cada organismo pone aquí su imagen (img o svg) */
-.cp-cabecera__logo {
+.cp-marca__emblema {
   display: inline-flex;
   flex: none;
-  align-items: center;
-  height: var(--cp-logo-alto);
+  height: var(--cp-emblema-alto);
 }
 
-.cp-cabecera__logo > img,
-.cp-cabecera__logo > svg {
+.cp-marca__emblema > svg,
+.cp-marca__emblema > img {
   width: auto;
   height: 100%;
 }
 
-.cp-cabecera__organismo {
-  font-size: var(--cp-texto-m);
-  font-weight: var(--cp-peso-fuerte);
-  line-height: 1.2;
+.cp-marca__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-left: var(--cp-espacio-3);
+  border-left: 1px solid currentColor;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
-/* ---------- Buscador ---------- */
+.cp-marca__superior {
+  font-size: 0.6875rem; /* 11 px, solo en mayúsculas y en la marca */
+}
+
+.cp-marca__organismo {
+  max-width: 20ch;
+  font-size: var(--cp-texto-s);
+  font-weight: var(--cp-peso-fuerte);
+}
+
+/* ---------- Utilidades ---------- */
+.cp-utilidades {
+  grid-area: utilidades;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--cp-texto-s);
+}
+
+.cp-utilidades > li {
+  position: relative;
+  display: flex;
+}
+
+.cp-utilidades > li + li::before {
+  content: "";
+  align-self: center;
+  width: 1px;
+  height: 1.1em;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.cp-utilidad,
+.cp-utilidad:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cp-espacio-1);
+  min-height: var(--cp-objetivo-tactil);
+  padding-inline: var(--cp-espacio-3);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-utilidad:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.cp-utilidad svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+/* Flecha de los desplegables */
+.cp-flecha {
+  width: 0.45em;
+  height: 0.45em;
+  margin-left: 0.15em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform var(--cp-duracion) var(--cp-curva);
+}
+
+[aria-expanded="true"] > .cp-flecha {
+  transform: translateY(15%) rotate(-135deg);
+}
+
+/* Panel de idiomas */
+.cp-idiomas {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 2;
+  min-width: 11rem;
+  margin: 0;
+  padding: var(--cp-espacio-2) 0;
+  border: var(--cp-borde-fino) solid var(--cp-divisor);
+  background: var(--cp-fondo);
+  box-shadow: 0 8px 24px oklch(0 0 0 / 0.14);
+  list-style: none;
+}
+
+.cp-idiomas a {
+  display: block;
+  padding: var(--cp-espacio-2) var(--cp-espacio-4);
+  color: var(--cp-texto);
+  text-decoration: none;
+}
+
+.cp-idiomas a[aria-current="true"] {
+  font-weight: var(--cp-peso-fuerte);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-idiomas a:hover {
+    background: var(--cp-accion-fondo);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Navegación principal ---------- */
+.cp-navegacion {
+  grid-area: navegacion;
+  justify-self: end;
+}
+
+.cp-navegacion__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cp-navegacion__elemento {
+  position: relative;
+}
+
+.cp-navegacion__enlace,
+.cp-navegacion__enlace:visited {
+  display: flex;
+  align-items: center;
+  gap: var(--cp-espacio-1);
+  min-height: 3rem;
+  padding: 0 var(--cp-espacio-3);
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--cp-franja-texto);
+  font: inherit;
+  font-weight: var(--cp-peso-fuerte);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cp-navegacion__elemento:last-child > .cp-navegacion__enlace {
+  padding-right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-navegacion__enlace:hover {
+    border-bottom-color: currentColor;
+    color: var(--cp-franja-texto);
+  }
+}
+
+.cp-navegacion__enlace[aria-current="page"],
+.cp-navegacion__enlace[aria-current="true"] {
+  border-bottom-color: var(--cp-franja-texto);
+}
+
+.cp-navegacion__enlace[aria-expanded="true"] {
+  border-bottom-color: var(--cp-franja-texto);
+  background: color-mix(in oklch, var(--cp-franja) 55%, white);
+}
+
+/* Submenú */
+.cp-submenu {
+  margin: 0;
+  padding: var(--cp-espacio-2) 0;
+  list-style: none;
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+}
+
+.cp-submenu a {
+  display: block;
+  padding: var(--cp-espacio-2) var(--cp-espacio-5);
+  color: var(--cp-texto);
+  text-decoration: none;
+}
+
+.cp-submenu a[aria-current="page"] {
+  font-weight: var(--cp-peso-fuerte);
+  box-shadow: inset 4px 0 0 var(--cp-accion);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cp-submenu a:hover {
+    background: var(--cp-accion-fondo);
+    color: var(--cp-accion-hover);
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Botones solo de móvil ---------- */
+.cp-cabecera__movil {
+  display: none;
+}
+
+/* ---------- Buscador desplegable ---------- */
+.cp-cabecera__busqueda {
+  border-top: var(--cp-borde-fino) solid oklch(0 0 0 / 0.15);
+  background: var(--cp-fondo-suave);
+  color: var(--cp-texto);
+}
+
+.cp-cabecera__busqueda .cp-contenedor {
+  padding-block: var(--cp-espacio-4);
+}
+
+.cp-cabecera__busqueda .cp-buscador {
+  max-width: 40rem;
+}
+
+/* ---------- Buscador (también se usa suelto) ---------- */
 .cp-buscador {
   display: flex;
   flex: 1 1 16rem;
@@ -81,6 +331,7 @@
   background: var(--cp-fondo);
   color: var(--cp-texto);
   font: inherit;
+  font-size: max(16px, var(--cp-texto-m));
 }
 
 .cp-buscador__boton {
@@ -90,35 +341,127 @@
   padding-inline: var(--cp-espacio-4);
 }
 
-/* ---------- Navegación ---------- */
-.cp-navegacion__lista {
-  display: flex;
-  gap: var(--cp-espacio-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
+/* ==========================================================
+   Con JavaScript: desplegables
+   ========================================================== */
+.cp-js .cp-idiomas[hidden],
+.cp-js .cp-submenu[hidden],
+.cp-js .cp-cabecera__busqueda[hidden] {
+  display: none;
 }
 
-.cp-navegacion__enlace,
-.cp-navegacion__enlace:visited {
-  display: flex;
-  align-items: center;
-  min-height: 3rem;
-  border-bottom: 4px solid transparent;
-  color: var(--cp-texto);
-  font-weight: var(--cp-peso-fuerte);
-  white-space: nowrap;
-  text-decoration: none;
+@container cabecera (min-width: 64em) {
+  .cp-js .cp-submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+    min-width: 16rem;
+    border: var(--cp-borde-fino) solid var(--cp-divisor);
+    border-top: 0;
+    box-shadow: 0 8px 24px oklch(0 0 0 / 0.14);
+  }
+
+  .cp-js .cp-navegacion__elemento:last-child .cp-submenu {
+    right: 0;
+    left: auto;
+  }
 }
 
-.cp-navegacion__enlace:hover {
-  border-bottom-color: var(--cp-divisor);
-  color: var(--cp-accion);
+/* Sin JS cada apartado es un enlace a su página: los submenús no se muestran */
+html:not(.cp-js) .cp-submenu {
+  display: none;
 }
 
-.cp-navegacion__enlace[aria-current="page"] {
-  border-bottom-color: var(--cp-accion);
-  color: var(--cp-accion);
+/* ==========================================================
+   Móvil y tableta: menú vertical
+   ========================================================== */
+@container cabecera (max-width: 63.99em) {
+  .cp-cabecera__interior {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "marca movil"
+      "navegacion navegacion"
+      "utilidades utilidades";
+    padding-block: var(--cp-espacio-2);
+  }
+
+  .cp-marca {
+    padding-block: var(--cp-espacio-1);
+  }
+
+  .cp-js .cp-cabecera__movil {
+    grid-area: movil;
+    display: flex;
+    align-items: center;
+  }
+
+  .cp-js .cp-navegacion,
+  .cp-js .cp-utilidades {
+    display: none;
+  }
+
+  .cp-js .cp-cabecera[data-menu-abierto] .cp-navegacion {
+    display: block;
+  }
+
+  .cp-js .cp-cabecera[data-menu-abierto] .cp-utilidades {
+    display: flex;
+  }
+
+  .cp-navegacion {
+    justify-self: stretch;
+    margin-top: var(--cp-espacio-2);
+    border-top: var(--cp-borde-fino) solid oklch(0 0 0 / 0.2);
+  }
+
+  .cp-navegacion__lista {
+    display: block;
+  }
+
+  .cp-navegacion__enlace,
+  .cp-navegacion__enlace:visited {
+    justify-content: space-between;
+    width: 100%;
+    padding-inline: 0;
+    border-bottom: var(--cp-borde-fino) solid oklch(0 0 0 / 0.2);
+  }
+
+  .cp-navegacion__enlace[aria-current="page"],
+  .cp-navegacion__enlace[aria-current="true"] {
+    box-shadow: inset 4px 0 0 var(--cp-franja-texto);
+    padding-left: var(--cp-espacio-3);
+  }
+
+  .cp-utilidades {
+    justify-self: stretch;
+    padding-block: var(--cp-espacio-2);
+  }
+
+  .cp-utilidades {
+    flex-wrap: wrap;
+  }
+
+  .cp-utilidad {
+    padding-left: 0;
+  }
+
+  .cp-utilidades > li + li::before {
+    margin-right: var(--cp-espacio-3);
+  }
+
+  .cp-utilidades__buscar {
+    display: none !important;
+  }
+
+  .cp-idiomas {
+    left: 0;
+    right: auto;
+  }
+}
+
+@container cabecera (max-width: 30em) {
+  .cp-marca__organismo {
+    font-size: 0.8125rem;
+  }
 }

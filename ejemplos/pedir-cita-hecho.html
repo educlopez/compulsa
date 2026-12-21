@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <title>Cita confirmada · Pedir cita · Ministerio de Ejemplo</title>
   <meta name="description" content="Ejemplo de trámite con Compulsa: página de confirmación. Concepto no oficial.">
   <link rel="stylesheet" href="../src/compulsa.css">
@@ -16,19 +17,12 @@
 
   <p class="cp-concepto"><strong>Concepto no oficial.</strong> Esta página no pertenece a ningún organismo público y no envía datos a ningún sitio.</p>
 
-  <header class="cp-cabecera">
-    <div class="cp-cabecera__franja">
-      <div class="cp-contenedor cp-cabecera__franja-interior">
-        <a class="cp-cabecera__marca" href="index.html">
-          <span class="cp-cabecera__logo">
-            <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
-              <rect x="1" y="1" width="38" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
-              <text x="20" y="24" text-anchor="middle" font-size="10" font-family="system-ui, sans-serif" fill="currentColor">logo</text>
-            </svg>
-          </span>
-          <span class="cp-cabecera__organismo">Ministerio de Ejemplo</span>
-        </a>
-      </div>
+  <header class="cp-cabecera cp-cabecera--tramite">
+    <div class="cp-contenedor cp-cabecera__interior">
+      <a class="cp-marca" href="portada.html">
+        <span class="cp-marca__emblema"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518"/><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#a91518"/></svg></span>
+        <span class="cp-marca__texto"><span class="cp-marca__organismo">Ministerio de Ejemplo</span></span>
+      </a>
     </div>
   </header>
 
@@ -70,8 +64,18 @@
   </main>
 
   <footer class="cp-pie">
-    <div class="cp-contenedor cp-pie__legal">
-      <p>Compulsa · Concepto abierto, no oficial</p>
+    <div class="cp-contenedor">
+      <div class="cp-pie__final">
+        <a class="cp-marca" href="portada.html"><span class="cp-marca__emblema"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518"/><rect x="10" y="10" width="28" height="28" rx="2" fill="#a91518" transform="rotate(45 24 24)"/><circle cx="24" cy="24" r="8.5" fill="#fff"/><circle cx="24" cy="24" r="3.5" fill="#a91518"/></svg></span><span class="cp-marca__texto"><span class="cp-marca__organismo">Ministerio de Ejemplo</span></span></a>
+        <ul class="cp-pie__legales">
+          <li><a href="#">Accesibilidad</a></li>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Protección de datos</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Mapa web</a></li>
+        </ul>
+      </div>
+      <p class="cp-pie__legal">Compulsa · Concepto abierto, no oficial</p>
     </div>
   </footer>
 </body>
